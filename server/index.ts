@@ -4,7 +4,7 @@ import { connectToMongo } from './db.js'
 import { loadEnvironment } from './environment.js'
 
 loadEnvironment()
-const port = Number(process.env.PORT ?? 5000)
+const port = Number(process.env.PORT ?? 3000)
 const app = createApp()
 const server = app.listen(port, () => {
   console.log(`Frenzy Adventures API listening on port ${port}.`)
