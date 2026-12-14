@@ -6,6 +6,7 @@ function asDestinationCard(destination: {
   slug: string
   name: string
   detail: string
+  summary?: string | null
   image: string
   imageAlt: string
 }) {
@@ -13,6 +14,7 @@ function asDestinationCard(destination: {
     slug: destination.slug,
     name: destination.name,
     detail: destination.detail,
+    summary: destination.summary ?? '',
     image: destination.image,
     imageAlt: destination.imageAlt,
     className: `destination-${destination.slug}`,

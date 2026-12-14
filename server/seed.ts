@@ -5,15 +5,6 @@ import { loadEnvironment } from './environment.js'
 import { DestinationModel } from './models/Destination.js'
 import { SafariModel } from './models/Safari.js'
 
-function slugify(value: string) {
-  return value
-    .toLowerCase()
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
-}
-
 async function seed() {
   loadEnvironment()
   const mongoUri = process.env.MONGODB_URI
@@ -57,21 +48,20 @@ async function seed() {
 
   await Promise.all(
     staticDestinations.map((destination, index) => {
-      const slug = slugify(destination.name)
-
       return DestinationModel.updateOne(
-        { slug },
+        { slug: destination.slug },
         {
           $set: {
             name: destination.name,
             detail: destination.detail,
+            summary: destination.summary,
             image: destination.image,
             imageAlt: destination.imageAlt,
             isFeatured: true,
             sortOrder: index,
             status: 'published',
           },
-          $setOnInsert: { slug },
+          $setOnInsert: { slug: destination.slug },
         },
         { upsert: true, runValidators: true },
       )

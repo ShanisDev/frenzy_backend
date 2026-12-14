@@ -38,6 +38,7 @@ function asSafariCard(safari: Safari & { _id?: unknown }) {
     category: safari.category,
     price: safari.priceDisplay,
     url: hasLocalDetails ? `/safaris/${safari.slug}` : safari.externalUrl ?? `/safaris/${safari.slug}`,
+    startingPoint: safari.startingPoint ?? '',
     featured: safari.isFeatured,
   }
 }
@@ -82,6 +83,12 @@ safarisRouter.get('/', async (req: Request, res: Response) => {
       | { summary: RegExp }
       | { daysLabel: RegExp }
       | { category: RegExp }
+      | { startingPoint: RegExp }
+      | { 'itinerary.title': RegExp }
+      | { 'itinerary.description': RegExp }
+      | { 'itinerary.accommodation': RegExp }
+      | { 'pricingOptions.vehicle': RegExp }
+      | { 'pricingOptions.accommodation': RegExp }
     )[]
   } = { status: 'published' }
 
@@ -103,6 +110,12 @@ safarisRouter.get('/', async (req: Request, res: Response) => {
       { summary: expression },
       { daysLabel: expression },
       { category: expression },
+      { startingPoint: expression },
+      { 'itinerary.title': expression },
+      { 'itinerary.description': expression },
+      { 'itinerary.accommodation': expression },
+      { 'pricingOptions.vehicle': expression },
+      { 'pricingOptions.accommodation': expression },
     ]
   }
 

@@ -21,8 +21,10 @@ export type SafariCard = {
 }
 
 export type DestinationCard = {
+  slug: string
   name: string
   detail: string
+  summary: string
   image: string
   imageAlt: string
   className: string
@@ -1688,29 +1690,37 @@ export const staticSafaris: SafariSeed[] = safariSeeds.map((safari) => ({
 
 export const staticDestinations: DestinationCard[] = [
   {
+    slug: 'maasai-mara',
     name: 'Maasai Mara',
     detail: 'Big skies & the Big Five',
+    summary: 'Explore the Maasai Mara National Reserve, where vast savannahs and rich wildlife make every game drive feel different. Plan a private Kenya safari with a local team and choose the pace, dates, and details that suit your journey.',
     image: `${media}/2025/12/masaai-mara.jpg`,
     imageAlt: 'Golden grasslands of the Maasai Mara',
     className: 'destination-mara',
   },
   {
+    slug: 'amboseli',
     name: 'Amboseli',
     detail: 'Elephants beneath Kilimanjaro',
+    summary: 'Discover Amboseli National Park beneath views of Mount Kilimanjaro. Its open plains and wetlands offer a distinctive setting for wildlife viewing, with elephants among the animals visitors hope to see.',
     image: `${media}/2025/11/Amboseli-National-Park.jpg`,
     imageAlt: 'Wildlife in Amboseli National Park',
     className: 'destination-amboseli',
   },
   {
+    slug: 'tsavo',
     name: 'Tsavo',
     detail: 'A wild, wide-open wilderness',
+    summary: 'Discover Tsavo’s broad landscapes, red earth, and far-reaching horizons. Tsavo East and Tsavo West each bring a different character to a Kenya safari, with room for unhurried game drives and varied scenery.',
     image: `${media}/2025/11/Tsavo-National-Park.jpg`,
     imageAlt: 'The wild landscape of Tsavo',
     className: 'destination-tsavo',
   },
   {
+    slug: 'ol-pejeta',
     name: 'Ol Pejeta',
     detail: 'A sanctuary worth protecting',
+    summary: 'Visit Ol Pejeta Conservancy in Kenya’s Laikipia region for a safari shaped by wildlife viewing and conservation. Our team can help you explore available itineraries and plan a visit around your travel dates.',
     image: `${media}/2025/11/Chimp_Ol_Pejeta_Kenia.jpg`,
     imageAlt: 'Wildlife at Ol Pejeta Conservancy',
     className: 'destination-olpejeta',
