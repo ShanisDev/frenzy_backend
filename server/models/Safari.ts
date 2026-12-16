@@ -21,6 +21,30 @@ const itineraryDaySchema = new mongoose.Schema(
   { _id: false },
 )
 
+const safariContentSectionSchema = new mongoose.Schema(
+  {
+    heading: { type: String, required: true, trim: true },
+    paragraphs: { type: [String], default: [] },
+  },
+  { _id: false },
+)
+
+const accommodationPropertySchema = new mongoose.Schema(
+  {
+    area: { type: String, required: true, trim: true },
+    name: { type: String, required: true, trim: true },
+  },
+  { _id: false },
+)
+
+const accommodationGroupSchema = new mongoose.Schema(
+  {
+    level: { type: String, enum: ['Superior Luxury', 'Luxury', 'Comfort', 'Economy'], required: true },
+    properties: { type: [accommodationPropertySchema], default: [] },
+  },
+  { _id: false },
+)
+
 const pricingTierSchema = new mongoose.Schema(
   {
     travelers: { type: Number, required: true, min: 1, max: 50 },
@@ -47,6 +71,8 @@ const safariSchema = new mongoose.Schema(
     slug: { type: String, required: true, unique: true, index: true, trim: true },
     title: { type: String, required: true, trim: true },
     summary: { type: String, trim: true, maxlength: 500 },
+    route: { type: String, trim: true, maxlength: 120 },
+    vehicle: { type: String, trim: true, maxlength: 120 },
     daysLabel: { type: String, required: true, trim: true },
     durationDays: { type: Number, min: 1 },
     destinations: { type: [String], required: true, index: true },
@@ -57,9 +83,15 @@ const safariSchema = new mongoose.Schema(
     currency: { type: String, trim: true, uppercase: true, maxlength: 3 },
     images: { type: [imageSchema], default: [] },
     externalUrl: { type: String, trim: true },
+    detailSections: { type: [safariContentSectionSchema], default: [] },
+    highlights: { type: [String], default: [] },
+    activities: { type: [String], default: [] },
+    accommodationOptions: { type: [accommodationGroupSchema], default: [] },
     itinerary: { type: [itineraryDaySchema], default: [] },
     pricingTiers: { type: [pricingTierSchema], default: [] },
     pricingOptions: { type: [pricingOptionSchema], default: [] },
+    pricingLabel: { type: String, trim: true, maxlength: 80 },
+    pricingNotes: { type: [String], default: [] },
     inclusions: { type: [String], default: [] },
     exclusions: { type: [String], default: [] },
     isFeatured: { type: Boolean, default: false, index: true },

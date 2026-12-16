@@ -5,6 +5,8 @@ import { loadEnvironment } from './environment.js'
 import { DestinationModel } from './models/Destination.js'
 import { SafariModel } from './models/Safari.js'
 
+const retiredSafariSlugs = ['2-day-beach-to-tsavo-east-west'] as const
+
 async function seed() {
   loadEnvironment()
   const mongoUri = process.env.MONGODB_URI
@@ -35,15 +37,31 @@ async function seed() {
             sortOrder: index,
             status: 'published',
             ...(safari.summary !== undefined ? { summary: safari.summary } : {}),
+            ...(safari.route !== undefined ? { route: safari.route } : {}),
+            ...(safari.vehicle !== undefined ? { vehicle: safari.vehicle } : {}),
+            ...(safari.detailSections !== undefined ? { detailSections: safari.detailSections } : {}),
+            ...(safari.highlights !== undefined ? { highlights: safari.highlights } : {}),
+            ...(safari.activities !== undefined ? { activities: safari.activities } : {}),
+            ...(safari.accommodationOptions !== undefined ? { accommodationOptions: safari.accommodationOptions } : {}),
             ...(safari.itinerary !== undefined ? { itinerary: safari.itinerary } : {}),
             ...(safari.pricingTiers !== undefined ? { pricingTiers: safari.pricingTiers } : {}),
             ...(safari.pricingOptions !== undefined ? { pricingOptions: safari.pricingOptions } : {}),
+            ...(safari.pricingLabel !== undefined ? { pricingLabel: safari.pricingLabel } : {}),
+            ...(safari.pricingNotes !== undefined ? { pricingNotes: safari.pricingNotes } : {}),
+            ...(safari.inclusions !== undefined ? { inclusions: safari.inclusions } : {}),
+            ...(safari.exclusions !== undefined ? { exclusions: safari.exclusions } : {}),
           },
           $setOnInsert: { slug: safari.slug },
         },
         { upsert: true, runValidators: true },
       )
     }),
+  )
+
+  await Promise.all(
+    retiredSafariSlugs.map((slug) =>
+      SafariModel.updateOne({ slug }, { $set: { status: 'draft', isFeatured: false } }),
+    ),
   )
 
   await Promise.all(

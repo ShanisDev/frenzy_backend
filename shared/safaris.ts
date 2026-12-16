@@ -2,7 +2,7 @@ export const safariCategories = ['Road safari', 'Air safari', 'Safari & beach', 
 
 export type SafariCategory = (typeof safariCategories)[number]
 
-export const safariStartingPoints = ['Mombasa & Diani', 'Nairobi'] as const
+export const safariStartingPoints = ['Mombasa & Diani', 'Nairobi', 'Malindi & Watamu', 'Diani & South Coast'] as const
 
 export type SafariStartingPoint = (typeof safariStartingPoints)[number]
 
@@ -49,14 +49,59 @@ export type SafariPricingOption = SafariPricingTier & {
   accommodation?: string
 }
 
+export type SafariContentSection = {
+  heading: string
+  paragraphs: string[]
+}
+
+export type SafariAccommodationGroup = {
+  level: 'Superior Luxury' | 'Luxury' | 'Comfort' | 'Economy'
+  properties: Array<{ area: string; name: string }>
+}
+
 export type SafariSeed = SafariCard & {
   summary?: string
+  route?: string
+  vehicle?: string
+  detailSections?: SafariContentSection[]
+  highlights?: string[]
+  activities?: string[]
+  accommodationOptions?: SafariAccommodationGroup[]
   itinerary?: SafariItineraryItem[]
   pricingTiers?: SafariPricingTier[]
   pricingOptions?: SafariPricingOption[]
+  pricingLabel?: string
+  pricingNotes?: string[]
+  inclusions?: string[]
+  exclusions?: string[]
 }
 
-type SafariSeedSource = Omit<SafariSeed, 'slug'>
+type SafariSeedSource = Omit<SafariSeed, 'slug'> & { slug?: string }
+
+type SourcedSafariSeed = Pick<
+  SafariSeed,
+  | 'slug'
+  | 'title'
+  | 'days'
+  | 'place'
+  | 'image'
+  | 'imageAlt'
+  | 'category'
+  | 'startingPoint'
+  | 'route'
+  | 'vehicle'
+  | 'detailSections'
+  | 'highlights'
+  | 'activities'
+  | 'accommodationOptions'
+  | 'pricingLabel'
+  | 'pricingNotes'
+  | 'itinerary'
+  | 'pricingTiers'
+  | 'pricingOptions'
+  | 'inclusions'
+  | 'exclusions'
+> & { summary: string; price?: string }
 
 type SeasonalPriceGrid = {
   vehicle?: string
@@ -94,6 +139,10 @@ function buildPricingOptions(grids: SeasonalPriceGrid[]): SafariPricingOption[] 
       })
     }),
   )
+}
+
+function sourceSafari(safari: SourcedSafariSeed): SafariSeedSource {
+  return { ...safari, price: safari.price ?? 'Price on request', url: '' }
 }
 
 const safariSeeds: SafariSeedSource[] = [
@@ -1677,6 +1726,1621 @@ const safariSeeds: SafariSeedSource[] = [
     summary:
       'An eight-day safari from Nairobi through Aberdare, Samburu, Sweetwaters, Lake Nakuru, and the Maasai Mara.',
   },
+  sourceSafari({
+    slug: '3-day-masai-mara-private-road-safari',
+    title: '3-Day Masai Mara Private Safari from Nairobi',
+    days: '3 days',
+    place: 'Masai Mara',
+    image: `${media}/2025/11/maasai-mara-2-650x450.webp`,
+    imageAlt: 'The Maasai Mara seen from above',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    price: 'From $475 per person',
+    route: 'Nairobi → Masai Mara National Reserve → Nairobi',
+    vehicle: 'Customized 4×4 pop-top Toyota Land Cruiser Jeep',
+    summary:
+      'A three-day private road safari from Nairobi to the Masai Mara, with two nights in selected accommodation, game drives across the reserve, and return to Nairobi.',
+    detailSections: [
+      {
+        heading: 'Private three-day Masai Mara safari',
+        paragraphs: [
+          'Explore the world-famous Masai Mara National Reserve on a private three-day safari from Nairobi. Travel through Kenya’s countryside, stop to admire the Great Rift Valley, and continue through Maasai country to the reserve. The safari includes two nights in your selected lodge or tented camp and private game drives with a dedicated driver-guide.',
+          'The Masai Mara is renowned for the Big Five—elephant, lion, leopard, rhinoceros, and Cape buffalo—as well as cheetahs, zebras, wildebeest, giraffes, hyenas, and numerous bird species. Wildlife sightings and seasonal events are not guaranteed.',
+        ],
+      },
+      {
+        heading: 'Your private safari vehicle',
+        paragraphs: [
+          'Explore the reserve in a customized Frenzy Adventures 4×4 pop-top Land Cruiser Jeep, designed for elevated game viewing. Amenities include a portable fridge or cooler box, four pairs of binoculars, long-range high-frequency radio, sandbags, 4G/LTE Wi-Fi, AC 230V power outlets, a first-aid kit, safari guidebooks, and side steps. Baby seats are available on request. An experienced, multilingual safari driver-guide hosts your journey; English or another language can be arranged.',
+        ],
+      },
+      {
+        heading: 'Optional Mara experiences',
+        paragraphs: [
+          'Optional activities include a Maasai village visit and a hot-air balloon safari. The supplied village visit fee is USD 20 per person, payable to the village chief. The supplied balloon rate is USD 420 per person; advance enquiry and arrangement are required. These activities are not included in the safari price.',
+          'The Great Migration is generally associated with July to October in the Mara ecosystem. Wildlife movements and river crossings are seasonal and cannot be guaranteed.',
+        ],
+      },
+      {
+        heading: 'Accommodation and reserve access',
+        paragraphs: [
+          'Accommodation is selected from Comfort, Luxury, or Superior Luxury options and is subject to availability. Neptune Mara Rianta Luxury Camp is in Mara North Conservancy; the supplied package information states that game drives are conducted in the main Masai Mara Reserve, not Mara North Conservancy.',
+        ],
+      },
+    ],
+    highlights: [
+      'Three days of private safari exploration in the Masai Mara.',
+      'Two nights in selected Comfort, Luxury, or Superior Luxury accommodation.',
+      'Private game drives in a customized 4×4 pop-top Land Cruiser Jeep.',
+      'Opportunities to search for the Big Five and other African wildlife.',
+      'A scenic drive through the Great Rift Valley.',
+      'Optional Maasai village visit and hot-air balloon safari.',
+      'Dedicated English-speaking or other-language driver-guide, subject to arrangement.',
+    ],
+    activities: [
+      'Private game drives in the Masai Mara National Reserve.',
+      'Optional Maasai village visit; the supplied fee is USD 20 per person.',
+      'Optional hot-air balloon safari; the supplied rate is USD 420 per person.',
+      'Scenic Great Rift Valley viewpoint stop during the Nairobi road transfer.',
+    ],
+    accommodationOptions: [
+      {
+        level: 'Comfort',
+        properties: [
+          { area: 'Main Mara Reserve', name: 'Mara Simba Lodge – Lodge Rooms' },
+          { area: 'Main Mara Reserve', name: 'Mara Leisure Camp' },
+          { area: 'Main Mara Reserve', name: 'PrideInn Mara Camp' },
+          { area: 'Main Mara Reserve', name: 'Osero Camp' },
+        ],
+      },
+      {
+        level: 'Luxury',
+        properties: [
+          { area: 'Main Mara Reserve', name: 'Mara Simba – Tent Rooms' },
+          { area: 'Mara Triangle Conservancy', name: 'Mara Serena Safari Lodge' },
+          { area: 'Main Mara Reserve', name: 'Ashnil Mara Camp' },
+          { area: 'Main Mara Reserve', name: 'Mara Eden Safari Camp' },
+        ],
+      },
+      {
+        level: 'Superior Luxury',
+        properties: [
+          { area: 'Mara North Conservancy', name: 'Neptune Mara Rianta Luxury Camp' },
+          { area: 'Masai Mara Main Reserve', name: 'Entim Mara Camp' },
+          { area: 'Main Mara Reserve', name: 'Fairmont Mara Safari Club' },
+          { area: 'Main Mara Reserve', name: 'Mara Crossings Camp' },
+        ],
+      },
+    ],
+    itinerary: [
+      {
+        day: 1,
+        title: 'Nairobi – Masai Mara National Reserve',
+        description:
+          'Approximate distance: 265 km. Estimated driving time: 5 hours. Meal plan: lunch and dinner. Pickup from your Nairobi hotel, residence, or airport is at approximately 07:30. Travel by private 4×4 Land Cruiser Jeep through local farming communities and the scenic Great Rift Valley region. Stop to admire the escarpment before descending into the valley and continuing through Maasai country. Arrive in the Masai Mara around lunchtime and eat at your selected accommodation. After lunch, take your first afternoon game drive across the reserve’s open grasslands and rolling landscapes. Overnight at your selected Comfort, Luxury, or Superior Luxury lodge or tented camp.',
+        accommodation: 'Selected Comfort, Luxury, or Superior Luxury lodge or tented camp',
+      },
+      {
+        day: 2,
+        title: 'Full-day Masai Mara safari',
+        description:
+          'Meal plan: breakfast, lunch, and dinner. Spend a full day exploring the reserve with game drives in your private safari vehicle. Set out early to search for wildlife across golden grasslands and acacia-dotted plains, including the Big Five, cheetahs, zebras, wildebeest, giraffes, hyenas, and birdlife. During the Great Migration season, generally associated with July to October, migrating wildebeest and zebras may be present in the Mara ecosystem; wildlife movements and river crossings are not guaranteed. Optional activities are a Maasai village visit (supplied fee: USD 20 per person, payable to the village chief) and a hot-air balloon safari (supplied rate: USD 420 per person; arrange in advance). Return to your accommodation for dinner and the second overnight stay.',
+        accommodation: 'Selected Comfort, Luxury, or Superior Luxury lodge or tented camp',
+      },
+      {
+        day: 3,
+        title: 'Masai Mara – Nairobi',
+        description:
+          'Approximate distance: 265 km. Estimated driving time: 5 hours. Meal plan: breakfast and lunch. Begin with an early-morning game drive for another opportunity to explore the reserve and look for wildlife. After the morning safari, start the journey back to Nairobi and enjoy lunch along the way. Arrive in Nairobi in the late afternoon for drop-off at your hotel, residence, or airport. Ask about onward travel arrangements to the coast or other destinations.',
+      },
+    ],
+    pricingOptions: buildPricingOptions([
+      {
+        vehicle: 'Private 4×4 pop-top Land Cruiser Jeep',
+        accommodation: 'Comfort',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [720, 785, 650] },
+          { travelers: 4, prices: [590, 650, 515] },
+          { travelers: 6, prices: [535, 610, 475] },
+        ],
+      },
+      {
+        vehicle: 'Private 4×4 pop-top Land Cruiser Jeep',
+        accommodation: 'Luxury',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [825, 1040, 670] },
+          { travelers: 4, prices: [690, 895, 535] },
+          { travelers: 6, prices: [650, 855, 495] },
+        ],
+      },
+      {
+        vehicle: 'Private 4×4 pop-top Land Cruiser Jeep',
+        accommodation: 'Superior Luxury',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [925, 1200, 870] },
+          { travelers: 4, prices: [790, 1055, 735] },
+          { travelers: 6, prices: [750, 1015, 695] },
+        ],
+      },
+    ]),
+    pricingLabel: 'Masai Mara seasonal safari prices',
+    pricingNotes: [
+      'Supplied rates are in USD per person for a private 4×4 pop-top safari Jeep and double/twin en-suite accommodation. The source refers to 2024 park-fee adjustments; confirm the latest rates and park fees when booking.',
+      'Listed periods: High Season, 3 January–31 March and 16 October–22 December; Peak Season, 1 July–15 October and 23 December–2 January; Low Season, 1 April–30 June.',
+      'Single-room supplements: High Season, Comfort USD 90, Luxury USD 100, Superior Luxury USD 110; Peak Season, Comfort USD 90, Luxury USD 140, Superior Luxury USD 200. No low-season supplement was specified.',
+      'A festive-season supplement is listed for selected hotels from 22 December to 2 January: Comfort USD 25, Luxury USD 30, and Superior Luxury USD 40 per person per night. Confirm which properties apply it.',
+      'For 3 travellers, the per-person rate is 6% lower than the 2-person rate. For 5 travellers, it is 3% lower than the 4-person rate. For a solo traveller, add 50% to the applicable 2-person rate.',
+      'Children below 3 years are listed as free. Children aged 3–12 are listed at 75% of the adult rate; confirm any additional child discounts when booking.',
+      'Optional Maasai village visit: USD 20 per person, payable to the village chief. Optional hot-air balloon safari: USD 420 per person; advance enquiry and arrangement are required.',
+    ],
+    inclusions: [
+      'Nairobi airport, hotel, or residence pickup and drop-off.',
+      'Private safari transport in a customized pop-top 4WD Toyota Land Cruiser Jeep.',
+      'Services of an experienced English-speaking or other-language safari driver-guide, subject to arrangement.',
+      'Two nights in selected Comfort, Luxury, or Superior Luxury accommodation.',
+      'Masai Mara National Reserve entrance fees.',
+      'Game-viewing drives.',
+      'Meals as specified in the itinerary.',
+      'Bottled drinking water in the safari vehicle.',
+      'Flying Doctors emergency medical evacuation and rescue cover.',
+      'Government taxes and local levies.',
+    ],
+    exclusions: [
+      'Bottled drinks and soft drinks.',
+      'Personal expenses.',
+      'Tips and gratuities.',
+      'Optional Maasai village visit.',
+      'Optional hot-air balloon safari.',
+      'Any other services not specifically listed under inclusions.',
+    ],
+  }),
+  sourceSafari({
+    slug: '3-day-tsavo-east-amboseli-wildlife-safari',
+    title: '3-Day Tsavo East & Amboseli Wildlife Safari from Nairobi',
+    days: '3 days',
+    place: 'Tsavo East & Amboseli',
+    image: `${media}/2025/11/elephant-heard-grazing-edition-650x450.webp`,
+    imageAlt: 'An elephant herd grazing in Tsavo East',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    price: 'From $380 per person',
+    route: 'Nairobi → Tsavo East National Park → Amboseli National Park → Nairobi',
+    vehicle: 'Customized pop-top 4×4 Toyota Land Cruiser Jeep',
+    summary:
+      'A private three-day, two-night Nairobi safari combining game drives in Tsavo East and Amboseli, red elephants, Amboseli elephant herds, and views of Mount Kilimanjaro when weather permits.',
+    detailSections: [
+      {
+        heading: 'Safari overview',
+        paragraphs: [
+          'Discover Tsavo East National Park and Amboseli National Park on a private three-day safari from Nairobi. The journey begins and ends in Nairobi, with pickup from your hotel, residence, or Jomo Kenyatta International Airport. Enjoy one overnight stay in each park, game drives, meals, park fees, and a private driver-guide.',
+          'Tsavo East is known for expansive red-earth landscapes and red elephants, with wildlife-viewing stops such as Aruba Dam and Mudanda Rock. Amboseli is celebrated for its elephant herds, wetlands, wildlife-rich plains, and views of Mount Kilimanjaro when weather conditions permit. Accommodation categories are Economy, Comfort, and Luxury, subject to availability and confirmation.',
+        ],
+      },
+      {
+        heading: 'Your private safari vehicle',
+        paragraphs: [
+          'Travel in a customized Frenzy Adventures pop-top 4×4 Toyota Land Cruiser Jeep, designed for comfortable wildlife viewing. Vehicle features include a portable fridge or cooler box, four pairs of binoculars, long-range high-frequency radio, sandbags, 4G/LTE broadband Wi-Fi, AC 230V power outlets, a first-aid kit, safari guidebooks, and side steps. Baby seats are available on request. An experienced English-speaking or other-language driver-guide accompanies you, subject to arrangement.',
+        ],
+      },
+      {
+        heading: 'Wildlife and park experiences',
+        paragraphs: [
+          'In Tsavo East, look out for elephants, lions, leopards, buffaloes, cheetahs, giraffes, antelopes, warthogs, ostriches, baboons, and birdlife. The park’s elephants can appear red from bathing and rolling in its reddish soil. Aruba Dam and Mudanda Rock are notable wildlife-viewing areas, subject to the day’s route and park conditions.',
+          'In Amboseli, encounter elephant herds and explore swamps and wetlands that attract elephants, buffaloes, hippos, and waterbirds such as pelicans, kingfishers, egrets, and herons. Mount Kilimanjaro views depend on weather conditions. The source also describes the landscapes and cultural heritage of the Maasai community.',
+        ],
+      },
+      {
+        heading: 'Other listed Amboseli accommodation options',
+        paragraphs: [
+          'The supplied information also lists Ol Tukai Lodge, Amboseli Serena Safari Lodge, Tortilis Camp, Elerai Camp, Tawi Lodge, Kilima Safari Camp – Milima Tents, Kibo Safari Camp, and Tulia Amboseli Safari Camp. It does not assign these properties to a specific accommodation category; confirm their category, availability, and any supplement with your tour consultant.',
+        ],
+      },
+    ],
+    highlights: [
+      'Three days and two nights on a private Nairobi-to-Nairobi safari.',
+      'Game drives in Tsavo East and Amboseli National Parks.',
+      'Look for Tsavo’s distinctive red elephants, the Big Five, and other wildlife.',
+      'Visit Aruba Dam and Mudanda Rock when the route and park conditions allow.',
+      'See Amboseli’s elephant herds, wetlands, and waterbirds.',
+      'Views of Mount Kilimanjaro when weather conditions are favourable.',
+      'Optional Maasai village visit for the supplied fee of US$20 per person.',
+    ],
+    activities: [
+      'Game-viewing drives in Tsavo East National Park.',
+      'Game-viewing drives in Amboseli National Park.',
+      'Wildlife and bird watching across savannah, wetlands, and plains.',
+      'Optional Maasai village visit arranged through your driver-guide; supplied cost US$20 per person.',
+    ],
+    accommodationOptions: [
+      {
+        level: 'Luxury',
+        properties: [
+          { area: 'Tsavo East', name: 'Satao Camp' },
+          { area: 'Tsavo East', name: 'Ashnil Aruba Tents' },
+        ],
+      },
+      {
+        level: 'Comfort',
+        properties: [
+          { area: 'Tsavo East', name: 'Ashnil Aruba Lodge' },
+          { area: 'Tsavo East', name: 'Sentrim Tsavo Camp' },
+          { area: 'Tsavo East', name: 'Voi Wildlife Lodge' },
+          { area: 'Tsavo East', name: 'Galana Crocodile Camp' },
+          { area: 'Tsavo East', name: 'Ngutuni Safari Lodge' },
+        ],
+      },
+      {
+        level: 'Economy',
+        properties: [
+          { area: 'Tsavo East', name: 'Voi Safari Lodge' },
+          { area: 'Amboseli', name: 'AA Lodge / Camp' },
+          { area: 'Amboseli', name: 'Sentrim Amboseli Camp' },
+        ],
+      },
+    ],
+    itinerary: [
+      {
+        day: 1,
+        title: 'Nairobi – Tsavo East National Park',
+        description:
+          'Distance: approximately 320 km. Driving time: approximately 5 hours. Meal plan: breakfast, lunch, and dinner. Your private driver-guide collects you from your Nairobi hotel, residence, or airport at approximately 06:00. Travel along the Nairobi–Mombasa Highway in your private 4×4 Land Cruiser Jeep. Spend the day exploring Tsavo East’s expansive grasslands and savannah on game drives. Look for elephants, lions, leopards, buffaloes, giraffes, zebras, antelopes, and other wildlife, including the park’s distinctive red elephants. Visit Aruba Dam and Mudanda Rock as permitted by the day’s route and park conditions. Check in at your selected safari lodge or tented camp for dinner and overnight.',
+        accommodation: 'Selected safari lodge or tented camp in Tsavo East',
+      },
+      {
+        day: 2,
+        title: 'Tsavo East – Amboseli National Park',
+        description:
+          'Distance: approximately 300 km. Driving time: approximately 6 hours. Meal plan: breakfast, lunch, and dinner. Begin with an early-morning game drive in Tsavo East, then return to your accommodation for breakfast and another opportunity to explore the park. Travel to Amboseli National Park. Explore its wetlands, open plains, and elephant habitats on game drives, looking for elephants, buffaloes, hippos, giraffes, zebras, and waterbirds such as pelicans, kingfishers, egrets, and herons. When weather conditions are clear, enjoy views of Mount Kilimanjaro. Continue to your selected lodge or tented camp for dinner and overnight.',
+        accommodation: 'Selected lodge or tented camp in Amboseli',
+      },
+      {
+        day: 3,
+        title: 'Amboseli National Park – Nairobi',
+        description:
+          'Distance: approximately 250 km. Driving time: approximately 4 hours. Estimated Nairobi arrival: around 16:30. Meal plan: breakfast and lunch. Start with an early-morning game drive to experience Amboseli’s wildlife and landscapes in the cooler morning hours. Look for elephants and other wildlife, with Mount Kilimanjaro as a backdrop when weather permits. Return to your accommodation for breakfast before an additional mid-morning game drive. After lunch, travel back to Nairobi for drop-off at your hotel, residence, or airport.',
+      },
+    ],
+    pricingOptions: buildPricingOptions([
+      {
+        vehicle: 'Private 4×4 pop-top Toyota Land Cruiser Jeep',
+        accommodation: 'Economy',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [580, 620, 570] },
+          { travelers: 4, prices: [445, 475, 425] },
+          { travelers: 6, prices: [380, 425, 380] },
+        ],
+      },
+      {
+        vehicle: 'Private 4×4 pop-top Toyota Land Cruiser Jeep',
+        accommodation: 'Comfort',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [640, 660, 600] },
+          { travelers: 4, prices: [505, 515, 455] },
+          { travelers: 6, prices: [445, 465, 400] },
+        ],
+      },
+      {
+        vehicle: 'Private 4×4 pop-top Toyota Land Cruiser Jeep',
+        accommodation: 'Luxury',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [765, 815, 690] },
+          { travelers: 4, prices: [620, 680, 560] },
+          { travelers: 6, prices: [560, 620, 495] },
+        ],
+      },
+    ]),
+    pricingLabel: 'Tsavo East & Amboseli seasonal safari prices',
+    pricingNotes: [
+      'Supplied rates are in USD per person, based on a private 4×4 pop-top safari Jeep and double/twin en-suite accommodation. Enquire to confirm rates, accommodation availability, and applicable seasonal supplements.',
+      'Listed periods: High Season, 3 January–31 March and 16 October–22 December; Peak Season, 1 July–15 October and 23 December–2 January; Low Season, 1 April–30 June.',
+      'Single-room supplements: High Season, Economy USD 80, Comfort USD 90, Luxury USD 170; Peak Season, Economy USD 90, Comfort USD 100, Luxury USD 170. Low-season supplements were not specified.',
+      'High Season accommodation supplements per person: Elerai Camp USD 90, Tawi Lodge USD 155, and Tortilis Camp USD 280.',
+      'Peak Season accommodation supplements per person: Kibo Safari Camp USD 0, Tortilis Camp USD 360, Elerai Camp USD 95, and Tawi Lodge USD 215.',
+      'Low Season accommodation supplements per person: Elerai Camp USD 80, Tawi Lodge USD 120, and Tortilis Camp USD 230.',
+      'Festive-season supplement: USD 35 per person per night on 24, 25, 26, and 31 December and 1 January. Easter supplement: USD 35 per person per night.',
+      'For 3 travellers, the per-person rate is 6% lower than the 2-person rate. For 5 travellers, it is 3% lower than the 4-person rate. For a solo traveller, add 50% to the applicable 2-person rate.',
+      'Children under 3 years are free. The supplied source gives conflicting rates for ages 3–12 and above 12 to under 18, listing a 75% adult-rate charge, a USD 45 discount, and a free option. Confirm the applicable child rate before booking.',
+      'Optional Maasai village visit: USD 20 per person, payable to the Maasai village chief.',
+    ],
+    inclusions: [
+      'Nairobi airport, hotel, or residence pickup and drop-off.',
+      'Private safari transport in a customized pop-top 4WD Toyota Land Cruiser Jeep.',
+      'Services of an experienced English-speaking or other-language driver-guide.',
+      'Accommodation in a selected Economy, Comfort, or Luxury safari lodge or tented camp.',
+      'Game-viewing drives in Tsavo East and Amboseli National Parks.',
+      'Park entrance fees.',
+      'All meals during the safari, as specified in the itinerary.',
+      'Bottled drinking water in the safari vehicle.',
+      'Flying Doctors emergency medical evacuation and rescue cover.',
+      'Government taxes and local levies.',
+    ],
+    exclusions: [
+      'Bottled drinks and soft drinks.',
+      'Personal expenses and services.',
+      'Tips and gratuities.',
+      'Optional Maasai village visit.',
+      'Additional accommodation supplements or seasonal charges not included in the confirmed quotation.',
+    ],
+  }),
+  sourceSafari({
+    slug: '3-day-samburu-shaba-buffalo-springs-safari',
+    title: '3-Day Samburu, Shaba & Buffalo Springs Safari',
+    days: '3 days',
+    place: 'Samburu, Shaba & Buffalo Springs',
+    image: `${media}/2026/05/Jambo-Kenya-Safari-Ultimate-Wildlife-Safari-Adventure-650x450.webp`,
+    imageAlt: 'A safari vehicle out exploring Kenya',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A three-day Nairobi road safari through Samburu Game Reserve, Shaba and Buffalo Springs, with game drives across the northern reserves.',
+  }),
+  sourceSafari({
+    slug: '3-day-multi-lakes-safari',
+    title: '3-Day Multi-Lakes Safari',
+    days: '3 days',
+    place: 'Lake Nakuru, Lake Baringo, Lake Bogoria & Lake Naivasha',
+    image: `${media}/2026/05/Big-Five-Safaris-3-650x450.webp`,
+    imageAlt: 'Wildlife on safari in Kenya',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    price: 'From $600 per person',
+    route: 'Nairobi to Nairobi',
+    vehicle: 'Customized pop-top 4×4 Toyota Land Cruiser Jeep',
+    summary:
+      'A three-day Nairobi-return road safari exploring Lake Nakuru, Lake Baringo, Lake Bogoria and Lake Naivasha, with lake activities and wildlife viewing across the Great Rift Valley.',
+    detailSections: [
+      {
+        heading: 'Safari overview',
+        paragraphs: [
+          'Embark on an immersive three-day multi-lake safari starting and ending in Nairobi. Pick-up is available from your hotel, airport, or residence. Travel in a customized 4×4 Safari Jeep equipped with a portable fridge, binoculars, Wi-Fi, and more, accompanied by an experienced multilingual safari guide.',
+          'Explore the Great Rift Valley lakes of Nakuru, Baringo, Bogoria, and Naivasha. The supplied itinerary describes 4×4 drives, boat rides, hiking, and cycling safaris. It also describes flexible booking; confirm availability for your dates.',
+        ],
+      },
+      {
+        heading: 'Lake Nakuru National Park',
+        paragraphs: [
+          'Discover Lake Nakuru National Park, where rocky escarpments meet acacia forests, waterfalls, and euphorbia trees around the lake. Flamingo numbers have declined due to natural factors, but the park remains an important wildlife destination. Look for black rhinos, Rothschild’s giraffes, lions, and varied birdlife.',
+        ],
+      },
+      {
+        heading: 'Lake Bogoria',
+        paragraphs: [
+          'Lake Bogoria is known for its Hot Springs and Geysers and flamingos along the alkaline lake shore. The surrounding area is also home to wildlife including cheetahs, baboons, and warthogs.',
+        ],
+      },
+      {
+        heading: 'Lake Baringo',
+        paragraphs: [
+          'Nearby Lake Baringo offers a contrasting landscape of rocky terrain and abundant birdlife. A boat safari is described as an opportunity to encounter crocodiles and hippos and take in the surrounding scenery.',
+        ],
+      },
+      {
+        heading: 'Lake Naivasha',
+        paragraphs: [
+          'Lake Naivasha is a high-altitude freshwater lake with varied flora, fauna, and aquatic life. The source describes a boat trip past hippos and wildlife along the shore, including buffalo, impala, and waterbuck, as well as a guided walking safari on Crescent Island.',
+        ],
+      },
+      {
+        heading: 'Crescent Island',
+        paragraphs: [
+          'The guided walking safari at Crescent Island Game Sanctuary takes visitors among gentle grazing wildlife.',
+        ],
+      },
+      {
+        heading: 'Manguo Swamp',
+        paragraphs: [
+          'Manguo Swamp is listed as a final stop in the supplied highlights. The source does not specify which day it falls on or provide further details about the stop.',
+        ],
+      },
+      {
+        heading: 'Route planning note',
+        paragraphs: [
+          'The supplied content describes a three-day journey but does not give a day-by-day destination sequence. Confirm the daily route, overnight stops, and activity order with Frenzy Adventures before booking.',
+        ],
+      },
+      {
+        heading: 'Make the safari your own',
+        paragraphs: [
+          'Share any preferences or customization requests with Frenzy Adventures so the team can discuss an itinerary suited to your plans.',
+        ],
+      },
+    ],
+    highlights: [
+      'Lake Nakuru National Park: rhino sanctuary, varied birdlife, and scenic escarpments.',
+      'Lake Bogoria: hot springs, geysers, and flamingos.',
+      'Lake Baringo: birdlife and boat trips to look for crocodiles and hippos.',
+      'Lake Naivasha: a boat trip and wildlife around the lake.',
+      'Crescent Island: a guided walking safari among grazing wildlife.',
+      'Manguo Swamp: listed as a final stop in the supplied source.',
+    ],
+    activities: [
+      '4×4 Game Drives',
+      'Boat Safari on Lake Naivasha and Lake Baringo',
+      'Guided Walking Safari at Crescent Island',
+      'Bird Watching around the lakes',
+      'Hiking is mentioned in the source; confirm its location and arrangements.',
+      'Cycling Safari is mentioned in the source; confirm its availability and whether it is included.',
+    ],
+    accommodationOptions: [
+      {
+        level: 'Luxury',
+        properties: [
+          { area: 'Lake Nakuru National Park', name: 'Sarova Lion Hill Game Lodge' },
+          { area: 'Lake Nakuru National Park', name: 'Flamingo Hill Tented Camp' },
+          { area: 'Lake Bogoria/Baringo', name: 'Island Camp Baringo' },
+        ],
+      },
+      {
+        level: 'Comfort',
+        properties: [
+          { area: 'Lake Nakuru National Park', name: 'Lake Nakuru Sopa Lodge' },
+          { area: 'Lake Bogoria/Baringo', name: 'Bogoria Spa' },
+          { area: 'Lake Bogoria/Baringo', name: 'Soi Safari Lodge' },
+        ],
+      },
+      {
+        level: 'Economy',
+        properties: [
+          { area: 'Lake Nakuru National Park', name: 'Lake Nakuru Lodge' },
+          { area: 'Lake Bogoria/Baringo', name: 'Roberts Camp' },
+        ],
+      },
+    ],
+    itinerary: [],
+    pricingTiers: [],
+    pricingOptions: buildPricingOptions([
+      {
+        vehicle: 'Private 4×4 pop-top Tour Jeep',
+        accommodation: 'Economy',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [865, 885, 775] },
+          { travelers: 4, prices: [720, 730, 630] },
+          { travelers: 6, prices: [660, 680, 600] },
+        ],
+      },
+      {
+        vehicle: 'Private 4×4 pop-top Tour Jeep',
+        accommodation: 'Comfort',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [895, 945, 815] },
+          { travelers: 4, prices: [765, 790, 680] },
+          { travelers: 6, prices: [690, 740, 620] },
+        ],
+      },
+      {
+        vehicle: 'Private 4×4 pop-top Tour Jeep',
+        accommodation: 'Luxury',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [920, 990, 885] },
+          { travelers: 4, prices: [775, 815, 720] },
+          { travelers: 6, prices: [710, 775, 680] },
+        ],
+      },
+    ]),
+    pricingNotes: [
+      'Rates are in USD per person sharing a double/twin en-suite room.',
+      'Season dates: High Season — Jan 3–Mar 31 and Oct 16–Dec 22; Peak Season — Jul 1–Oct 15 and Dec 23–Jan 2; Low Season — Apr 1–Jun 30.',
+      'Single room/tent extra: High Season — Economy $110, Comfort $120, Luxury $220; Peak Season — Economy $120, Comfort $140, Luxury $220. No Low Season extra was supplied.',
+      'Children under 3 years: free. Ages 3–12: 75% of adult rate with a $65 discount. Ages over 12 and under 18: free with a $65 discount. The source lists these rules under High and Low Season; confirm their application to your booking.',
+      'Solo traveller: add 50% to the per-person price based on two persons.',
+      'Easter, Christmas, and New Year extra per person per night: Economy $30, Comfort $40, Luxury $50.',
+      'Sarova Lion Hill Game Lodge extra: $50 per person.',
+      'Low Season Easter supplement: $35 per person per night at selected hotels; inquire.',
+      'For selected lodges/camps, Low Season rates apply from Mar 15–31.',
+    ],
+    inclusions: [
+      'Pick-up and drop-off at Nairobi airport, hotel, or residence, including airport–hotel transfers.',
+      'Tour in a customized pop-top 4WD Toyota Land Cruiser Jeep.',
+      'Services of an experienced English- or other language-speaking tour guide/driver.',
+      'Accommodation in an economy, comfort, or luxury lodge or tented camp.',
+      'Boat safaris at Lake Naivasha and Lake Baringo.',
+      'Guided walking safari at Crescent Island.',
+      'Game-viewing drives.',
+      'Park entrance fees.',
+      'All meals on safari.',
+      'Bottled drinking water in the safari vehicle.',
+      'Flying Doctors emergency medical evacuation and rescue insurance cover.',
+      'Government taxes and local levies.',
+      'Pickup and drop-off at Malindi or Watamu hotels and beach resorts.',
+    ],
+    exclusions: [
+      'Bottled and soft drinks.',
+      'Items and services of a personal nature.',
+      'Tips and gratuities.',
+    ],
+  }),
+  sourceSafari({
+    slug: '3-day-northern-safari-aberdare-ol-pejeta',
+    title: '3-Day Northern Safari: Aberdare & Ol Pejeta',
+    days: '3 days',
+    place: 'Aberdare National Park & Ol Pejeta Conservancy',
+    image: `${media}/2024/02/Aberdare_Park_entrance-650x450.jpg`,
+    imageAlt: 'Entrance to Aberdare National Park',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A three-day Nairobi safari combining Aberdare National Park with Ol Pejeta Conservancy, including wildlife viewing in both areas and a final morning drive.',
+  }),
+  sourceSafari({
+    slug: '3-day-samburu-fly-in-safari',
+    title: 'Samburu Game Reserve 3-Day Fly-in Adventure',
+    days: '3 days',
+    place: 'Samburu National Reserve',
+    image: `${media}/2025/11/Air-Safari-650x450.webp`,
+    imageAlt: 'A small aircraft ready for an air safari',
+    category: 'Air safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A three-day fly-in journey from Nairobi to Samburu, with transfers between the airstrip and camp and private-vehicle game drives in the reserve.',
+  }),
+  sourceSafari({
+    slug: '3-day-amboseli-air-safari',
+    title: '3-Day Air Safari to Amboseli National Park',
+    days: '3 days',
+    place: 'Amboseli National Park',
+    image: `${media}/2025/11/amboseli-national-2-650x450.webp`,
+    imageAlt: 'Wildlife in Amboseli National Park',
+    category: 'Air safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A three-day Nairobi fly-in safari to Amboseli, with game drives beneath Mount Kilimanjaro and a final morning wildlife drive before flying back.',
+  }),
+  sourceSafari({
+    slug: '3-day-surf-to-savannah-masai-mara',
+    title: 'Surf to Savannah: 3-Day Masai Mara Flight Safari',
+    days: '3 days',
+    place: 'Malindi, Watamu & Masai Mara',
+    image: `${media}/2025/11/mara-morning-baloon-and-elephants-650x450.webp`,
+    imageAlt: 'A hot-air balloon above the Maasai Mara at sunrise',
+    category: 'Air safari',
+    startingPoint: 'Malindi & Watamu',
+    summary:
+      'A three-day fly-in safari connecting the Malindi and Watamu coast with the Masai Mara, including game drives on arrival, a full day in the reserve, and a return flight.',
+  }),
+  sourceSafari({
+    slug: '3-day-diani-tsavo-east-amboseli',
+    title: '3-Day Safari: Beach to Beach & Two Great Parks',
+    days: '3 days',
+    place: 'Diani, Tsavo East & Amboseli',
+    image: `${media}/2025/11/elephant-heard-grazing-edition-650x450.webp`,
+    imageAlt: 'An elephant herd grazing in Tsavo East',
+    category: 'Road safari',
+    startingPoint: 'Diani & South Coast',
+    summary:
+      'A three-day road safari from Diani to Tsavo East and Amboseli, combining game drives in both parks with a return to the coast.',
+  }),
+  sourceSafari({
+    slug: '3-day-diani-tsavo-west-amboseli',
+    title: '3-Day Tsavo West & Amboseli Safari',
+    days: '3 days',
+    place: 'Diani, Tsavo West & Amboseli',
+    image: `${media}/2025/11/amboseli-national-park-650x450.webp`,
+    imageAlt: 'The open plains of Amboseli National Park',
+    category: 'Road safari',
+    startingPoint: 'Diani & South Coast',
+    summary:
+      'A three-day drive from Diani through Tsavo West and Amboseli, with game drives in both parks before returning to the coast.',
+  }),
+  sourceSafari({
+    slug: '3-day-beach-to-masai-mara-fly-drive',
+    title: 'From Beach to Masai Mara: 3-Day Fly/Drive Safari',
+    days: '3 days',
+    place: 'Diani, Nairobi & Masai Mara',
+    image: `${media}/2025/11/maasai-mara-2-650x450.webp`,
+    imageAlt: 'The Maasai Mara seen from above',
+    category: 'Air safari',
+    startingPoint: 'Diani & South Coast',
+    summary:
+      'A three-day fly-and-drive connection from Diani to the Masai Mara via Nairobi, with game drives in the reserve and a return flight to the coast.',
+  }),
+  sourceSafari({
+    slug: '1-day-legendary-tsavo-east-excursion',
+    title: '1-Day Legendary Tsavo East Excursion',
+    days: '1 day',
+    place: 'Malindi, Watamu & Tsavo East',
+    image: `${media}/2025/11/elephant-heard-grazing-edition-650x450.webp`,
+    imageAlt: 'An elephant herd grazing in Tsavo East',
+    category: 'Road safari',
+    startingPoint: 'Malindi & Watamu',
+    route: 'Malindi/Watamu → Tsavo East National Park → Malindi/Watamu',
+    vehicle: 'Customized pop-top 4×4 Toyota Land Cruiser Jeep',
+    summary:
+      'A private full-day road safari from Malindi or Watamu to Tsavo East National Park, with game drives, a buffet lunch in the park, and an evening return to the coast.',
+    detailSections: [
+      {
+        heading: 'Experience the wild beauty of Tsavo East',
+        paragraphs: [
+          'Trade the beach for the African savannah on a full-day excursion from Malindi or Watamu. A few hours from the coast, Tsavo East National Park offers open landscapes, remarkable wildlife, and natural landmarks.',
+          'The supplied itinerary describes daily private departures, approximately 360 km round trip, pickup from selected hotels or beach resorts at about 05:00, and an expected return around 18:00. Times depend on the route, road conditions, and the day’s activities.',
+        ],
+      },
+      {
+        heading: 'Discover Tsavo East National Park',
+        paragraphs: [
+          'Tsavo East is known for its broad plains, red-earth landscapes, and impressive elephant herds. Its dust-red elephants take on their distinctive colour from bathing and rolling in the park’s red soil.',
+          'Wildlife you may encounter includes lions, cheetahs, buffaloes, giraffes, zebras, antelopes, warthogs, and varied birdlife. Sightings depend on animal movements, weather, and conditions; they cannot be guaranteed.',
+        ],
+      },
+      {
+        heading: 'Wildlife you may encounter',
+        paragraphs: [
+          'Depending on the season, location, and animal movements, you may encounter lions, elephants, leopards, cheetahs, buffaloes, giraffes, zebras, hippos, crocodiles, antelopes, gerenuks, dik-diks, warthogs, hyraxes, and a variety of bird species. Sightings are not guaranteed, but your guide will make every effort to help you find and observe wildlife.',
+        ],
+      },
+      {
+        heading: 'Aruba Dam and Mudanda Rock',
+        paragraphs: [
+          'Aruba Dam is a man-made reservoir along the seasonal Voi River that attracts elephants, buffaloes, and other wildlife, particularly during dry periods.',
+          'Mudanda Rock is a whale-backed rock formation overlooking a natural water catchment and a gathering point for elephants and other animals. Visits to these attractions depend on the day’s route and park conditions. Keep watch for hippos, crocodiles, and waterbucks around the park’s water sources.',
+        ],
+      },
+      {
+        heading: 'Your private safari experience',
+        paragraphs: [
+          'Travel in a customized pop-top 4×4 Toyota Land Cruiser Jeep, equipped with a portable fridge or cooler box, binoculars, long-range radio, 4G/LTE Wi-Fi, power outlets, a first-aid kit, and safari guidebooks. Baby seats are available upon request.',
+          'An experienced multilingual driver-guide accompanies you, helping identify wildlife and share information about the park. Tell the team about special requests or children travelling with you so available arrangements can be discussed.',
+        ],
+      },
+    ],
+    highlights: [
+      'Full-day private safari in Tsavo East National Park.',
+      'Pickup and drop-off in Malindi or Watamu.',
+      'Game drives in a customized pop-top 4×4 Land Cruiser Jeep.',
+      'Look for Tsavo’s famous dust-red elephants.',
+      'Explore Aruba Dam and Mudanda Rock when the route and park conditions allow.',
+      'Search for lions, leopards, cheetahs, buffaloes, giraffes, and other wildlife.',
+      'Buffet lunch at a safari lodge or tented camp in the park.',
+      'Travel with an experienced multilingual safari guide.',
+    ],
+    activities: [
+      'Morning and afternoon game drives in Tsavo East National Park.',
+      'Wildlife viewing around Aruba Dam and Mudanda Rock when conditions allow.',
+      'Birdlife and wildlife observation during the game drives.',
+    ],
+    itinerary: [
+      {
+        day: 1,
+        title: 'A full-day wildlife adventure in Tsavo East',
+        description:
+          '05:00 — Hotel or beach-resort pickup in Malindi or Watamu, then depart for Tsavo East as the sun rises. Morning — Enter the park and begin a game drive across its open plains and red-earth landscapes, looking for elephants, lions, buffaloes, giraffes, zebras, antelopes, and other wildlife. Midday — Continue exploring; visit Aruba Dam and Mudanda Rock if the day’s route and park conditions allow, then enjoy a buffet lunch at a safari lodge or tented camp in the park. Afternoon — Take another game drive and look for elephants, lions, leopards, cheetahs, elands, gerenuks, impalas, and other antelope species. Approximately 16:00–18:00 — Begin the return drive to the coast; arrival at your hotel is expected around 18:00, depending on road and safari conditions.',
+      },
+    ],
+    pricingTiers: [
+      { travelers: 1, pricePerPerson: 290, currency: 'USD' },
+      { travelers: 2, pricePerPerson: 200, currency: 'USD' },
+      { travelers: 3, pricePerPerson: 170, currency: 'USD' },
+      { travelers: 4, pricePerPerson: 150, currency: 'USD' },
+      { travelers: 5, pricePerPerson: 150, currency: 'USD' },
+      { travelers: 6, pricePerPerson: 140, currency: 'USD' },
+    ],
+    pricingOptions: [],
+    pricingLabel: '2024 rates (historical)',
+    pricingNotes: [
+      'These are historical 2024 source rates and are not confirmed as current prices. They are per person for a private tour in the exclusive 4×4 pop-top Tour Jeep; contact Frenzy Adventures for a current quote.',
+      'Children under 3 years: free. Ages 3–12 years: 75% discount off the adult rate. Ages over 12 and under 18 years: USD 20 discount.',
+      'The source refers to a proposed 5% increase and says government changes to 2024 park-entry fees would be communicated by a tour consultant. Confirm current park fees, applicable supplements, child rates, and the final amount before booking.',
+    ],
+    inclusions: [
+      'Transportation in a customized pop-top 4×4 safari Land Cruiser Jeep.',
+      'Services of an experienced English-speaking or multilingual driver-guide.',
+      'Game-viewing drives in Tsavo East National Park.',
+      'Tsavo East National Park entrance fees.',
+      'Buffet lunch.',
+      'Bottled drinking water during the safari.',
+      'Flying Doctors emergency medical evacuation and rescue cover.',
+      'Pickup and drop-off at your Malindi or Watamu beach resort or hotel.',
+      'Applicable government taxes and local levies.',
+    ],
+    exclusions: [
+      'Bottled drinks and soft drinks.',
+      'Personal expenses and additional services.',
+      'Tips and gratuities.',
+    ],
+  }),
+  sourceSafari({
+    slug: '2-day-tsavo-east-taita-hills-salt-lick',
+    title: '2-Day Tsavo East & Taita Hills/Salt Lick Safari',
+    days: '2 days',
+    place: 'Tsavo East & Taita Hills Wildlife Sanctuary',
+    image: `${media}/2025/11/Sarova-Salt-Lick-Game-Lodge-Waterhole-scaled-1-650x450.webp`,
+    imageAlt: 'A waterhole at Salt Lick Game Lodge',
+    category: 'Road safari',
+    startingPoint: 'Malindi & Watamu',
+    price: 'From $315 per person',
+    route: 'Watamu/Malindi → Tsavo East → Taita Hills → Watamu/Malindi',
+    vehicle: 'Customized 4×4 pop-top Toyota Land Cruiser Jeep',
+    summary:
+      'A private two-day safari from Watamu or Malindi, combining wildlife drives in Tsavo East and Taita Hills Wildlife Sanctuary with an overnight lodge stay.',
+    detailSections: [
+      {
+        heading: 'Two wildlife destinations in one safari',
+        paragraphs: [
+          'Travel inland from your beach resort or hotel in Watamu or Malindi for a private safari combining Tsavo East National Park’s open savannah and red-earth landscapes with the dramatic hills, lush vegetation, and wildlife of Taita Hills Wildlife Sanctuary.',
+          'The safari starts and ends at your Watamu or Malindi hotel or beach resort, with one overnight stay in Taita Hills. Travel in a customized 4×4 pop-top Toyota Land Cruiser Jeep with a portable fridge/cooler box, binoculars, long-range radio, 4G/LTE Wi-Fi, AC 230V power outlets, a first-aid kit, and safari guidebooks. Baby seats are available upon request.',
+        ],
+      },
+      {
+        heading: 'Tsavo East National Park',
+        paragraphs: [
+          'Tsavo East, one of Kenya’s largest and most celebrated national parks, is known for expansive open plains, red-earth scenery, and dust-red elephants, whose colour comes from bathing and rolling in the park’s red soil. Game drives may offer opportunities to look for elephants, lions, leopards, cheetahs, buffaloes, giraffes, zebras, antelopes, warthogs, ostriches, baboons, and birdlife.',
+          'The supplied itinerary names Aruba Dam, a wildlife-viewing area along the seasonal Voi River, and Mudanda Rock, a whale-backed rock formation overlooking a natural water catchment. Visits depend on the day’s route and wildlife movements. Tsavo East also offers rich birdlife, including lovebirds and sacred ibises.',
+          'Wildlife sightings are not guaranteed: animals move freely in their natural habitats. Your experienced guide will make every effort to help locate and observe them.',
+        ],
+      },
+      {
+        heading: 'Taita Hills Wildlife Sanctuary',
+        paragraphs: [
+          'Smaller than Tsavo East, Taita Hills Wildlife Sanctuary offers a contrasting setting of lush vegetation, rolling hills, and dramatic landscapes. Wildlife may include elephants, lions, buffaloes, giraffes, and other large mammals. The sanctuary also provides panoramic views of the neighboring Taita Hills and opportunities for wildlife photography.',
+        ],
+      },
+      {
+        heading: 'Overnight accommodation',
+        paragraphs: [
+          'The supplied options are Salt Lick Safari Lodge, known for its elevated design and wildlife-viewing setting, and Taita Hills Safari Resort & Spa, described as a comfortable resort in the sanctuary surroundings. Accommodation is in double or twin en-suite rooms, subject to availability and selection. Meals are included during the safari.',
+          'For general information, see the Accommodation Guides; confirm the selected property and room availability for your dates.',
+        ],
+      },
+      {
+        heading: 'Schedule confirmation',
+        paragraphs: [
+          'The source gives a broad two-day route but does not specify exact game-drive times, meal schedules, or the full activity sequence. Morning drives on Day 2 depend on the selected programme. Confirm the final itinerary and timings with Frenzy Adventures before travel.',
+        ],
+      },
+    ],
+    highlights: [
+      'Private two-day safari from Watamu or Malindi.',
+      'Wildlife game drives across Tsavo East’s open savannah.',
+      'Look for Tsavo’s distinctive dust-red elephants.',
+      'Visit Aruba Dam and Mudanda Rock when the route and conditions allow.',
+      'Explore the scenic hills and wildlife habitats of Taita Hills Wildlife Sanctuary.',
+      'Panoramic views and wildlife photography opportunities in Taita Hills.',
+      'Discover Tsavo East birdlife, including lovebirds and sacred ibises.',
+      'One overnight stay at Salt Lick Safari Lodge or Taita Hills Safari Resort & Spa, subject to availability.',
+    ],
+    activities: [
+      'Wildlife game drives in Tsavo East National Park.',
+      'Wildlife viewing in Taita Hills Wildlife Sanctuary, as arranged in the final itinerary.',
+      'Birdlife observation during the safari drives.',
+      'Wildlife photography and scenic viewing in Taita Hills.',
+    ],
+    itinerary: [
+      {
+        day: 1,
+        title: 'Watamu/Malindi to Tsavo East and Taita Hills',
+        description:
+          'Begin with an early pickup from your Watamu or Malindi hotel or beach resort at the time arranged with the team. Travel inland in a customized 4×4 pop-top Land Cruiser. In Tsavo East, take a game drive across the open plains and red-earth landscapes, looking for elephants, lions, leopards, cheetahs, buffaloes, giraffes, zebras, antelopes, warthogs, ostriches, baboons, and birdlife. Depending on the route and wildlife movements, visit Aruba Dam and Mudanda Rock. Enjoy lunch before continuing wildlife viewing in the park, then travel to Taita Hills Wildlife Sanctuary for another wildlife experience. Check in at Salt Lick Safari Lodge or Taita Hills Safari Resort & Spa for dinner and an overnight stay.',
+        accommodation: 'Salt Lick Safari Lodge or Taita Hills Safari Resort & Spa, subject to availability',
+      },
+      {
+        day: 2,
+        title: 'Taita Hills Wildlife Sanctuary to Watamu/Malindi',
+        description:
+          'Enjoy breakfast at the lodge. Depending on the selected programme, take a morning game drive in the sanctuary, looking for elephants, lions, buffaloes, giraffes, and other wildlife. Continue discovering the sanctuary’s landscapes and wildlife habitats, with panoramic views of the Taita Hills and opportunities for wildlife photography. Have meals as arranged, then begin the return journey to your Watamu or Malindi hotel or beach resort. The exact activity sequence and departure time are to be confirmed.',
+      },
+    ],
+    pricingTiers: [],
+    pricingOptions: buildPricingOptions([
+      {
+        vehicle: 'Private 4×4 pop-top Tour Jeep',
+        accommodation: 'Double/twin en-suite room',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [480, 500, 460] },
+          { travelers: 4, prices: [375, 385, 355] },
+          { travelers: 6, prices: [335, 355, 315] },
+        ],
+      },
+    ]),
+    pricingLabel: 'Seasonal safari rates',
+    pricingNotes: [
+      'Rates are in USD per person and include private 4×4 pop-top safari transportation and accommodation in double or twin en-suite rooms.',
+      'Travel periods: High Season, 2 January–31 March and 1 November–21 December; Peak Season, 1 July–31 October and 22 December–1 January; Low Season, 1 April–30 June.',
+      'The guide gives base rates for groups of 2, 4, and 6. For 3 people, the rate is 6% less per person than the two-person rate; for 5 people, it is 3% less per person than the four-person rate. For a solo traveller, add 50% to the two-person per-person rate.',
+      'Single-room supplement: High Season USD 40; Peak Season USD 90; Low Season: not applicable in the supplied rate guide.',
+      'Christmas/New Year supplement: USD 35 per person per night on 24, 25, 26 and 31 December and 1 January. Easter supplement: USD 35 per person per night.',
+      'Children under 3 years: free. Children aged 3–12 years: 75% discount on the adult rate. Children above 12 and below 18 years: USD 20 discount.',
+    ],
+    inclusions: [
+      'Transportation in a customized pop-top 4×4 safari Land Cruiser Jeep.',
+      'Services of an experienced English-speaking or multilingual driver-guide.',
+      'Accommodation at Taita Hills Safari Resort & Spa or Salt Lick Safari Lodge, subject to selection and availability.',
+      'Wildlife game drives in Tsavo East and Taita Hills as arranged in the final itinerary.',
+      'Applicable park and sanctuary entrance fees.',
+      'All meals during the safari.',
+      'Bottled drinking water in the safari vehicle.',
+      'Flying Doctors emergency medical evacuation and rescue cover.',
+      'Pickup and drop-off at a Watamu or Malindi hotel or beach resort, or another agreed coastal location.',
+      'Applicable government taxes and local levies.',
+    ],
+    exclusions: [
+      'Bottled drinks and soft drinks.',
+      'Personal expenses and services.',
+      'Tips and gratuities.',
+    ],
+  }),
+  sourceSafari({
+    slug: '2-day-tsavo-east-from-malindi-watamu',
+    title: '2-Day Tsavo East Safari: Beach to Beach',
+    days: '2 days',
+    place: 'Malindi, Watamu & Tsavo East',
+    image: `${media}/2026/05/ngutuni-sanctuary-kenya-main-650x450.jpg`,
+    imageAlt: 'Elephants in Tsavo East National Park',
+    category: 'Road safari',
+    startingPoint: 'Malindi & Watamu',
+    price: 'From $220 per person',
+    route: 'Malindi/Watamu → Tsavo East National Park → Malindi/Watamu',
+    vehicle: 'Customized 4×4 pop-top Safari Jeep',
+    summary:
+      'A private two-day Tsavo East safari from Malindi or Watamu, with game drives, an overnight lodge or tented-camp stay, and a return to the coast.',
+    detailSections: [
+      {
+        heading: 'A two-day safari from beach to beach',
+        paragraphs: [
+          'Start and finish at your Malindi or Watamu beach resort or hotel. The supplied pickup time is 08:00 from both locations. Travel in a custom-designed 4×4 pop-top Safari Jeep with a portable fridge/cooler box, four pairs of binoculars, long-range radio, sandbags, 4G/LTE Wi-Fi, AC 230V power outlets, a first-aid kit, safari guidebooks, and baby seats available upon request. A professional multilingual driver-guide accompanies you.',
+          'Tsavo East is a few hours from the coast. The package includes game drives, park entrance fees, accommodation, and meals, with Economy, Comfort, and Luxury lodge or tented-camp options.',
+        ],
+      },
+      {
+        heading: 'Explore Tsavo East National Park',
+        paragraphs: [
+          'One of Kenya’s oldest and largest parks, Tsavo East is known for rugged red-dust terrain, ancient lava flows, expansive savannah, and herds of dust-red elephants. Watering places draw wildlife including lions, leopards, buffaloes, giraffes, zebras, warthogs, crocodiles, hippos, waterbucks, lesser kudu, gerenuk, and many bird species.',
+          'The itinerary features Aruba Dam, a man-made watering point on the north bank of the seasonal Voi River, and Mudanda Rock, where animals gather at the natural water catchment. Game drives span the two-day visit, including afternoon and morning viewing.',
+        ],
+      },
+      {
+        heading: 'Accommodation options',
+        paragraphs: [
+          'Stay overnight in Tsavo East at an available safari lodge or tented camp in your selected category. Accommodation is in a double or twin en-suite room, and meals are included. For general information, see the Accommodation Guides and confirm the property available for your dates.',
+        ],
+      },
+      {
+        heading: 'Wildlife sightings',
+        paragraphs: [
+          'Possible sightings in Tsavo East include dust-red elephants, buffaloes, lions, cheetahs, hippos, crocodiles, waterbucks, lesser kudu, gerenuk, giraffes, ostriches, zebras, hyraxes, antelopes, impalas, and other wildlife. Sightings depend on animal movements and conditions.',
+        ],
+      },
+    ],
+    highlights: [
+      'Private two-day Tsavo East safari departing from and returning to Malindi or Watamu.',
+      'Witness herds of dust-red elephants wallowing, rolling, or foraging.',
+      'Look for lions, giraffes, buffaloes, zebras, crocodiles, hippos, and other wildlife.',
+      'Visit Aruba Dam, a popular wildlife-viewing spot by the seasonal Voi River.',
+      'Enjoy game drives on the afternoon of Day 1 and morning of Day 2.',
+      'Choose Economy, Comfort, or Luxury lodge or tented-camp accommodation.',
+    ],
+    activities: [
+      'Afternoon and morning game drives in Tsavo East National Park.',
+      'Wildlife viewing around Aruba Dam and Mudanda Rock.',
+      'Birdlife observation and wildlife photography during game drives.',
+    ],
+    accommodationOptions: [
+      {
+        level: 'Luxury',
+        properties: [
+          { area: 'Tsavo East', name: 'Satao Camp' },
+          { area: 'Tsavo East', name: 'Ashnil Aruba Tents' },
+        ],
+      },
+      {
+        level: 'Comfort',
+        properties: [
+          { area: 'Tsavo East', name: 'Voi Wildlife Lodge' },
+          { area: 'Tsavo East', name: 'Ashnil Aruba Lodge' },
+          { area: 'Tsavo East', name: 'Sentrim Tsavo Camp' },
+          { area: 'Tsavo East', name: 'Galana Crocodile Camp' },
+          { area: 'Tsavo East', name: 'Ngutuni Safari Lodge' },
+        ],
+      },
+      {
+        level: 'Economy',
+        properties: [{ area: 'Tsavo East', name: 'Voi Safari Lodge' }],
+      },
+    ],
+    itinerary: [
+      {
+        day: 1,
+        title: 'Malindi/Watamu to Tsavo East',
+        description:
+          'Depart from your Malindi or Watamu resort at 08:00 and travel inland to Tsavo East. Arrive mid-morning for a game drive across the plains, looking for large elephant herds and other wildlife. Enjoy lunch and guidance from your driver-guide on wildlife viewing. In the afternoon, continue with another game drive as animals become active around grazing and water sources. Check in at your selected Tsavo East lodge or tented camp for dinner and overnight. Meals: lunch and dinner.',
+        accommodation: 'Selected Economy, Comfort, or Luxury lodge/tented camp in Tsavo East',
+      },
+      {
+        day: 2,
+        title: 'Morning game drive and return to Malindi/Watamu',
+        description:
+          'Set out for early-morning wildlife viewing as the day begins, then return to your accommodation for breakfast and check out. Continue game viewing around Mudanda Rock and Aruba Dam, where antelopes, impalas, waterbucks, elephants, and other wildlife may gather. Have lunch at an open-air restaurant overlooking the Tsavo East plains, then return to the coast. The source estimates about 170 km and approximately 3 hours for the return, with arrival at your hotel or resort around 17:00. Meals: breakfast and lunch.',
+      },
+    ],
+    pricingTiers: [],
+    pricingOptions: buildPricingOptions([
+      {
+        vehicle: 'Private 4×4 pop-top Tour Jeep',
+        accommodation: 'Economy',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [345, 355, 335] },
+          { travelers: 4, prices: [250, 260, 250] },
+          { travelers: 6, prices: [220, 230, 220] },
+        ],
+      },
+      {
+        vehicle: 'Private 4×4 pop-top Tour Jeep',
+        accommodation: 'Comfort',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [375, 375, 345] },
+          { travelers: 4, prices: [280, 280, 260] },
+          { travelers: 6, prices: [250, 250, 225] },
+        ],
+      },
+      {
+        vehicle: 'Private 4×4 pop-top Tour Jeep',
+        accommodation: 'Luxury',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [440, 460, 385] },
+          { travelers: 4, prices: [355, 375, 300] },
+          { travelers: 6, prices: [315, 345, 260] },
+        ],
+      },
+    ]),
+    pricingLabel: 'Seasonal safari rates',
+    pricingNotes: [
+      'Rates are in USD per person for a private 4×4 pop-top Tour Jeep and double or twin en-suite accommodation.',
+      'Travel periods: High Season, 2 January–31 March and 1 November–21 December; Peak Season, 1 July–31 October and 22 December–1 January; Low Season, 1 April–30 June.',
+      'For 3 people, the rate is 6% less per person than the applicable two-person rate. For 5 people, it is 3% less per person than the applicable four-person rate. For a solo traveller, add 50% to the applicable two-person rate.',
+      'Single-room supplements by category: High Season, Economy USD 30, Comfort USD 45, Luxury USD 85; Peak Season, USD 30, USD 45, USD 90 respectively; Low Season: not applicable.',
+      'Christmas/New Year supplement: USD 35 per person per night on 24, 25, 26 and 31 December and 1 January. Easter supplement: USD 35 per person per night.',
+      'The child-rate source is inconsistent: children under 3 years are free; for ages 3–12 it states 75% of the adult rate and a USD 20 discount. For ages above 12 and below 18 it lists free, 75% of the adult rate, and a USD 20 discount without specifying which applies. Confirm child rates before quoting.',
+    ],
+    inclusions: [
+      'Transportation in a customized pop-up-top 4×4 safari Jeep.',
+      'Services of an English-, German-, or Italian-speaking driver-guide.',
+      'Accommodation in an Economy, Comfort, or Luxury lodge or tented camp.',
+      'Tsavo East National Park entrance fees and game drives.',
+      'All meals during the safari.',
+      'Bottled drinking water in the safari vehicle.',
+      'Flying Doctors emergency medical evacuation and rescue cover.',
+      'Pickup and drop-off at Malindi or Watamu beach resorts or hotels.',
+    ],
+    exclusions: [
+      'Bottled and soft drinks.',
+      'Personal items and services.',
+      'Tips and gratuities.',
+    ],
+  }),
+  sourceSafari({
+    slug: '2-day-diani-tsavo-east-west',
+    title: '2-Day Tsavo East & Tsavo West Safari from Malindi/Watamu',
+    days: '2 days',
+    place: 'Malindi, Watamu, Tsavo East & Tsavo West',
+    image: `${media}/2026/06/Tsavo-Elephant2-650x450.webp`,
+    imageAlt: 'An elephant on safari in Kenya',
+    category: 'Road safari',
+    startingPoint: 'Malindi & Watamu',
+    price: 'From $310 per person',
+    route: 'Malindi/Watamu → Tsavo East → Tsavo West → Malindi/Watamu',
+    vehicle: 'Customized 4×4 pop-top safari Land Cruiser Jeep',
+    summary:
+      'A private two-day coast-to-wilderness safari from Malindi or Watamu, combining Tsavo East game drives with Tsavo West’s volcanic landscapes, Mzima Springs, and an overnight lodge or tented-camp stay.',
+    detailSections: [
+      {
+        heading: 'A private safari from the coast',
+        paragraphs: [
+          'Travel from your Malindi or Watamu hotel or beach resort into Tsavo East and Tsavo West National Parks. The route combines Tsavo East’s expansive red-earth plains with Tsavo West’s rolling green hills, volcanic formations, natural springs, and wildlife habitats.',
+          'Pickup is scheduled for 05:00 from Malindi or 08:00 from Watamu. The customized 4×4 pop-top safari Land Cruiser Jeep has a portable fridge/cooler box, four pairs of binoculars, a long-range radio, sandbags for stability, 4G/LTE Wi-Fi, AC 230V power outlets, a first-aid kit, safari guidebooks, and side steps. Baby seats are available upon request. An experienced, multilingual safari guide accompanies the group.',
+        ],
+      },
+      {
+        heading: 'Tsavo East National Park',
+        paragraphs: [
+          'Tsavo East is known for its expansive open plains, red-earth landscapes, and dust-red elephants, whose colour comes from bathing and rolling in the park’s red soil. Game drives may offer opportunities to look for lions, leopards, elephants, buffaloes, giraffes, cheetahs, antelopes, warthogs, and birdlife.',
+          'The route may include the Galana River, a scenic water source with palm-fringed banks, Aruba Dam along the seasonal Voi River, and Kanderi Swamp, a wetland where wildlife gathers around available water. Visits depend on the confirmed route and conditions.',
+        ],
+      },
+      {
+        heading: 'Tsavo West National Park and Mzima Springs',
+        paragraphs: [
+          'Tsavo West offers a contrast of rolling green hills, volcanic formations, savannah, and natural springs. Mzima Springs is an oasis supplied by underground water from the Chyulu Hills. Its clear waters support hippos, crocodiles, fish, and waterbirds, and visitors can walk along the scenic pathways with a guide.',
+          'Tsavo West is also home to Ngulia Rhino Sanctuary, which protects endangered black rhinos. Any visit to the sanctuary or associated conservation areas depends on the confirmed route and available time.',
+        ],
+      },
+      {
+        heading: 'Wildlife and sightings',
+        paragraphs: [
+          'Across the two parks, wildlife may include elephants, buffaloes, lions, leopards, cheetahs, giraffes, black rhinos, crocodiles, hippos, zebras, mongooses, porcupines, hyraxes, impalas, warthogs, Thomson’s gazelles, and numerous bird species. The supplied source cites more than 600 bird species across the region.',
+          'Sightings are not guaranteed: animals move freely according to season, location, and natural conditions. Your guide will make every effort to help locate wildlife.',
+        ],
+      },
+      {
+        heading: 'Accommodation and room details',
+        paragraphs: [
+          'Choose an available Economy, Comfort, or Luxury safari lodge or tented camp according to your preferences and the confirmed package. Accommodation is in a double or twin en-suite room, subject to availability.',
+          'Soroi Lions Bluff Lodge is listed as a Luxury accommodation option. Confirm the selected property, category, and availability before booking. For general information, see the Accommodation Guides.',
+        ],
+      },
+      {
+        heading: 'Meals and travel estimates',
+        paragraphs: [
+          'The supplied meal plan is lunch and dinner on Day 1, followed by breakfast and lunch on Day 2. The source estimates approximately 120 km to Tsavo East, a return journey of approximately 240 km, and a 5–6 hour return drive. Actual routing and journey times depend on the confirmed itinerary and road conditions.',
+        ],
+      },
+    ],
+    highlights: [
+      'Private two-day safari from Malindi or Watamu.',
+      'Game drives across Tsavo East’s red-earth savannah and wildlife habitats.',
+      'Look for Tsavo’s distinctive dust-red elephants.',
+      'Explore the Galana River, Aruba Dam, and Kanderi Swamp when the route allows.',
+      'Experience Tsavo West’s volcanic landscapes, rolling hills, and natural springs.',
+      'Visit Mzima Springs and take a guided walk along its pathways.',
+      'Discover Ngulia Rhino Sanctuary and its black rhino conservation programme, subject to the confirmed route.',
+      'Choose Economy, Comfort, or Luxury accommodation, subject to availability.',
+      'Special accommodation option: Soroi Lions Bluff Lodge.',
+    ],
+    activities: [
+      'Wildlife game drives in Tsavo East and Tsavo West.',
+      'Wildlife and birdlife observation.',
+      'Guided walking at Mzima Springs.',
+      'Wildlife viewing and photography, subject to conditions.',
+    ],
+    accommodationOptions: [
+      {
+        level: 'Luxury',
+        properties: [
+          { area: 'Tsavo West', name: 'Kilaguni Serena Safari Lodge' },
+          { area: 'Tsavo West', name: 'Severin Safari Camp' },
+          { area: 'Tsavo West', name: 'Ziwani Tented Camp' },
+          { area: 'Tsavo West', name: 'Salt Lick Safari Lodge' },
+          { area: 'Tsavo West', name: 'Soroi Lions Bluff Lodge' },
+        ],
+      },
+      {
+        level: 'Comfort',
+        properties: [{ area: 'Tsavo West', name: 'Kilaguni Serena Safari Lodge' }],
+      },
+      {
+        level: 'Economy',
+        properties: [{ area: 'Tsavo West', name: 'Ngulia Safari Lodge' }],
+      },
+    ],
+    itinerary: [
+      {
+        day: 1,
+        title: 'Malindi/Watamu – Tsavo East – Tsavo West',
+        description:
+          'Pickup is at 05:00 in Malindi or 08:00 in Watamu. Travel inland by the Malindi–Sala Gate route; the source estimates approximately 120 km to Tsavo East. After entering the park, take a game drive across its open plains and red-earth landscapes, looking for dust-red elephants, lions, buffaloes, giraffes, antelopes, and other wildlife. The route may include Aruba Dam and Kanderi Swamp. Enjoy lunch and a short midday break, then continue game viewing in Tsavo East. Later, travel toward Tsavo West; depending on the confirmed route and available time, explore areas connected with the park’s wildlife and rhino conservation programme. Check in at the selected lodge or tented camp, enjoy dinner, and stay overnight. Meal plan: lunch and dinner.',
+        accommodation: 'Selected Economy, Comfort, or Luxury lodge/tented camp, subject to availability',
+      },
+      {
+        day: 2,
+        title: 'Tsavo West – Mzima Springs – Malindi/Watamu',
+        description:
+          'Enjoy breakfast at your accommodation and a morning game drive through Tsavo West’s varied landscapes. Continue to Mzima Springs for a guided walk along the lush pathways, where the clear water is home to hippos, crocodiles, fish, and waterbirds. Zebras, monkeys, baboons, and occasionally elephants may be seen in the surrounding vegetation. If time permits, visit the Rhino Sanctuary. Have lunch before beginning the return journey to the coast. The source estimates approximately 240 km for the return journey and 5–6 hours of driving. Drop-off is at your Malindi or Watamu hotel or beach resort. Meal plan: breakfast and lunch.',
+      },
+    ],
+    pricingTiers: [],
+    pricingOptions: buildPricingOptions([
+      {
+        vehicle: 'Private 4×4 pop-top Tour Jeep',
+        accommodation: 'Economy',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [490, 500, 470] },
+          { travelers: 4, prices: [365, 395, 365] },
+          { travelers: 6, prices: [335, 365, 310] },
+        ],
+      },
+      {
+        vehicle: 'Private 4×4 pop-top Tour Jeep',
+        accommodation: 'Comfort',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [500, 510, 480] },
+          { travelers: 4, prices: [385, 405, 375] },
+          { travelers: 6, prices: [355, 375, 320] },
+        ],
+      },
+      {
+        vehicle: 'Private 4×4 pop-top Tour Jeep',
+        accommodation: 'Luxury',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [535, 550, 525] },
+          { travelers: 4, prices: [430, 465, 420] },
+          { travelers: 6, prices: [400, 430, 370] },
+        ],
+      },
+    ]),
+    pricingLabel: 'Seasonal safari rates',
+    pricingNotes: [
+      'Rates are in USD per person and include private safari transportation and accommodation in double or twin en-suite rooms.',
+      'Travel periods: High Season, 2 January–31 March and 1 November–21 December; Peak Season, 1 July–31 October and 22 December–1 January; Low Season, 1 April–30 June.',
+      'For 3 people, the rate is 6% less per person than the applicable two-person rate. For 5 people, it is 3% less per person than the applicable four-person rate. For a solo traveller, add 50% to the applicable two-person rate.',
+      'Single-room supplements: High Season, Economy USD 40, Comfort USD 45, Luxury USD 85; Peak Season, Economy USD 40, Comfort USD 45, Luxury USD 95; Low Season: not applicable.',
+      'Christmas/New Year supplement: USD 35 per person per night on 24, 25, 26 and 31 December and 1 January. Easter supplement: USD 35 per person per night.',
+      'For 3 people, the rate is 6% less per person than the applicable two-person rate. For 5 people, it is 3% less per person than the applicable four-person rate. For a solo traveller, add 50% to the applicable two-person rate.',
+      'Children under 3 years are free. The supplied guide lists ages 3–12 as 75% of the adult rate and also mentions a USD 35 discount. For ages above 12 and below 18, it lists free, 75% of the adult rate, and a USD 35 discount without specifying which applies. Confirm child rates before quoting.',
+      'The source lists Kilaguni Serena Safari Lodge under both Comfort and Luxury accommodation categories; confirm the applicable room and package category.',
+    ],
+    inclusions: [
+      'Transportation in a customized 4×4 pop-top safari Land Cruiser Jeep.',
+      'Services of an experienced English-speaking or multilingual driver-guide.',
+      'Accommodation in a selected double or twin en-suite room.',
+      'Game drives in Tsavo East and Tsavo West.',
+      'Applicable national park entrance fees.',
+      'Meals as outlined in the itinerary: lunch and dinner on Day 1, breakfast and lunch on Day 2.',
+      'Bottled drinking water in the safari vehicle.',
+      'Flying Doctors emergency medical evacuation and rescue insurance cover.',
+      'Government taxes and local levies.',
+    ],
+    exclusions: [
+      'Bottled drinks and soft drinks.',
+      'Personal expenses and services.',
+      'Tips and gratuities.',
+    ],
+  }),
+  sourceSafari({
+    slug: '2-day-diani-tsavo-east',
+    title: 'Diani Beach to Tsavo East: 2-Day Safari',
+    days: '2 days',
+    place: 'Diani & Tsavo East',
+    image: `${media}/2025/11/elephant-heard-grazing-edition-650x450.webp`,
+    imageAlt: 'An elephant herd grazing in Tsavo East',
+    category: 'Road safari',
+    startingPoint: 'Diani & South Coast',
+    price: 'From $220 per person',
+    route: 'Diani/Tiwi/South Coast → Tsavo East → Diani/South Coast',
+    vehicle: 'Customized pop-top 4×4 safari Land Cruiser Jeep',
+    summary:
+      'A private two-day Diani and South Coast safari to Tsavo East, with game drives, an overnight lodge or tented-camp stay, and a return to the coast.',
+    detailSections: [
+      {
+        heading: 'A private safari from Diani and the South Coast',
+        paragraphs: [
+          'Depart from Diani Beach, Tiwi Beach, or another selected South Coast location. The supplied pickup time for Diani and Tiwi resorts is 07:00; collection from Galu, Msambweni, Shimoni, and other selected locations is subject to confirmation.',
+          'Travel in a customized pop-top 4×4 safari Land Cruiser Jeep with a portable fridge/cooler box, binoculars, long-range radio, sandbags, 4G/LTE Wi-Fi, AC 230V power outlets, a first-aid kit, safari guidebooks, and baby seats available upon request. Side steps are also available upon request. An experienced multilingual driver-guide accompanies the safari.',
+        ],
+      },
+      {
+        heading: 'Explore Tsavo East National Park',
+        paragraphs: [
+          'Tsavo East is known for expansive savannah, red-earth landscapes, and herds of dust-red elephants. Game drives may offer opportunities to look for lions, leopards, cheetahs, buffaloes, giraffes, zebras, antelopes, hippos, crocodiles, and birdlife.',
+          'Mudanda Rock rises above the surrounding landscape and overlooks a natural water catchment where elephants and other wildlife may gather. Aruba Dam, built along the Voi River, is another important water source and wildlife-viewing location. Wildlife around both attractions varies with season and water availability.',
+        ],
+      },
+      {
+        heading: 'Wildlife sightings',
+        paragraphs: [
+          'Animals that may be encountered include elephants, lions, leopards, cheetahs, black rhinos, buffaloes, giraffes, zebras, impalas, Grant’s gazelles, dik-diks, waterbucks, gerenuks, lesser kudus, spotted hyenas, hippos, crocodiles, ostriches, and many bird species. Sightings are not guaranteed; your guide will make every effort to help locate wildlife in its natural habitat.',
+        ],
+      },
+      {
+        heading: 'Accommodation options',
+        paragraphs: [
+          'Choose an available Economy, Comfort, or Luxury safari lodge or tented camp. Accommodation is in a selected double or twin en-suite room and is subject to availability. See the Accommodation Guides for general information and confirm the property for your dates.',
+        ],
+      },
+    ],
+    highlights: [
+      'Private two-day safari from Diani Beach, Tiwi Beach, or a selected South Coast location.',
+      'Multiple game drives across Tsavo East National Park.',
+      'Look for Tsavo’s famous dust-red elephants, lions, leopards, cheetahs, giraffes, and buffaloes.',
+      'Visit Mudanda Rock and its natural water catchment.',
+      'Explore Aruba Dam, a wildlife gathering point along the Voi River.',
+      'Experience an early-morning game drive and sunrise in the park.',
+      'Choose Economy, Comfort, or Luxury lodge or tented-camp accommodation.',
+    ],
+    activities: [
+      'Morning and afternoon game drives in Tsavo East.',
+      'Wildlife viewing around Mudanda Rock and Aruba Dam.',
+      'Birdlife observation and wildlife photography.',
+    ],
+    accommodationOptions: [
+      {
+        level: 'Luxury',
+        properties: [
+          { area: 'Tsavo East', name: 'Satao Camp' },
+          { area: 'Tsavo East', name: 'Ashnil Aruba Tents' },
+        ],
+      },
+      {
+        level: 'Comfort',
+        properties: [
+          { area: 'Tsavo East', name: 'Ashnil Aruba Lodge' },
+          { area: 'Tsavo East', name: 'Sentrim Tsavo Camp' },
+          { area: 'Tsavo East', name: 'Voi Wildlife Lodge' },
+          { area: 'Tsavo East', name: 'Galana Crocodile Camp' },
+          { area: 'Tsavo East', name: 'Ngutuni Safari Lodge' },
+        ],
+      },
+      {
+        level: 'Economy',
+        properties: [{ area: 'Tsavo East', name: 'Voi Safari Lodge' }],
+      },
+    ],
+    itinerary: [
+      {
+        day: 1,
+        title: 'Diani Beach – Tsavo East National Park',
+        description:
+          'Pickup is at 07:00 from your Diani Beach or Tiwi Beach hotel or resort. Travel through Mombasa using the Likoni Ferry crossing, then join the Nairobi–Mombasa highway for the journey to Tsavo East. The supplied estimate is approximately 120 km and 2½ hours. On arrival, take a game drive across the park’s plains, looking for elephants, buffaloes, giraffes, zebras, antelopes, lions, cheetahs, and other wildlife. Enjoy lunch, then continue with an afternoon game drive; Mudanda Rock or Aruba Dam may be included depending on route and available time. Check in at your selected lodge or tented camp for dinner and overnight. Meals: lunch and dinner.',
+        accommodation: 'Selected Economy, Comfort, or Luxury lodge/tented camp in Tsavo East',
+      },
+      {
+        day: 2,
+        title: 'Tsavo East National Park – Diani Beach',
+        description:
+          'Rise early for a sunrise game drive, then return to the lodge for breakfast and check out. Continue with a final game drive toward the park exit, with further opportunities to view wildlife and landscapes. Stop for lunch at an open-plan rustic restaurant overlooking the Tsavo East plains, then return via Mombasa and the Likoni Ferry. The source estimates approximately 170 km and 3 hours for the drive back; arrival is expected in the late afternoon. Drop-off is at Diani Beach or the confirmed South Coast location. Meals: breakfast and lunch.',
+      },
+    ],
+    pricingTiers: [],
+    pricingOptions: buildPricingOptions([
+      {
+        vehicle: 'Private 4×4 pop-top Tour Jeep',
+        accommodation: 'Economy',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [345, 355, 335] },
+          { travelers: 4, prices: [250, 260, 250] },
+          { travelers: 6, prices: [220, 230, 220] },
+        ],
+      },
+      {
+        vehicle: 'Private 4×4 pop-top Tour Jeep',
+        accommodation: 'Comfort',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [375, 375, 345] },
+          { travelers: 4, prices: [285, 280, 260] },
+          { travelers: 6, prices: [250, 250, 225] },
+        ],
+      },
+      {
+        vehicle: 'Private 4×4 pop-top Tour Jeep',
+        accommodation: 'Luxury',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [440, 460, 385] },
+          { travelers: 4, prices: [355, 375, 305] },
+          { travelers: 6, prices: [315, 345, 260] },
+        ],
+      },
+    ]),
+    pricingLabel: 'Seasonal safari rates',
+    pricingNotes: [
+      'Rates are in USD per person for a private 4×4 pop-top safari Jeep and double or twin en-suite accommodation.',
+      'Travel periods: High Season, 2 January–31 March and 1 November–21 December; Peak Season, 1 July–31 October and 22 December–1 January; Low Season, 1 April–30 June.',
+      'For 3 people, the rate is 6% less per person than the applicable two-person rate. For 5 people, it is 3% less per person than the applicable four-person rate. For a solo traveller, add 50% to the applicable two-person rate.',
+      'Single-room supplements by category: High Season, Economy USD 30, Comfort USD 45, Luxury USD 85; Peak Season, USD 30, USD 45, USD 90 respectively; Low Season: not applicable.',
+      'Christmas/New Year supplement: USD 35 per person per night on 24, 25, 26 and 31 December and 1 January. Easter supplement: USD 35 per person per night.',
+      'The child-rate source is inconsistent: children under 3 years are free; for ages 3–12 it states 75% of the adult rate and a USD 20 discount. For ages above 12 and below 18 it lists free, 75% of the adult rate, and a USD 20 discount without specifying which applies. Confirm child rates before quoting.',
+    ],
+    inclusions: [
+      'Private transportation in a customized pop-top 4×4 safari Land Cruiser Jeep.',
+      'Services of an experienced English-, German-, or Italian-speaking driver-guide, subject to availability.',
+      'One night of accommodation in a selected Economy, Comfort, or Luxury lodge or tented camp.',
+      'Tsavo East National Park entrance fees and game drives.',
+      'All meals during the safari.',
+      'Bottled drinking water in the safari vehicle.',
+      'Flying Doctors emergency medical evacuation and rescue cover.',
+      'Pickup and drop-off at Diani Beach and selected South Coast locations, including Galu, Tiwi, Msambweni, and Shimoni.',
+      'Applicable government taxes and local levies.',
+    ],
+    exclusions: [
+      'Bottled drinks and soft drinks.',
+      'Personal expenses and services.',
+      'Tips and gratuities.',
+    ],
+  }),
+  sourceSafari({
+    slug: '4-day-masai-mara-road-safari',
+    title: '4-Day, 3-Night Masai Mara Game Reserve Safari',
+    days: '4 days',
+    place: 'Masai Mara',
+    image: `${media}/2025/11/maasai-mara-2-650x450.webp`,
+    imageAlt: 'The Maasai Mara seen from above',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A four-day Nairobi road safari to the Masai Mara, with game drives on arrival, two full days to explore the reserve, and a final morning drive.',
+  }),
+  sourceSafari({
+    slug: '4-day-tsavo-east-west-amboseli-from-nairobi',
+    title: '4-Day Tsavo East, Tsavo West & Amboseli Safari',
+    days: '4 days',
+    place: 'Tsavo East, Tsavo West & Amboseli',
+    image: `${media}/2025/11/amboseli-national-park-650x450.webp`,
+    imageAlt: 'The open plains of Amboseli National Park',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A Nairobi-return four-day road safari through Tsavo East, Tsavo West and Amboseli, with game drives, Mzima Springs and Kilimanjaro views.',
+  }),
+  sourceSafari({
+    slug: '4-day-lake-nakuru-naivasha-masai-mara',
+    title: '4-Day Rhinos, Lions & Hippos Safari',
+    days: '4 days',
+    place: 'Lake Nakuru, Lake Naivasha & Masai Mara',
+    image: `${media}/2025/12/leopard-650x450.jpg`,
+    imageAlt: 'A leopard in the Maasai Mara',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A four-day Nairobi loop combining Lake Nakuru wildlife viewing, Lake Naivasha boat and walking activities, and game drives in the Masai Mara.',
+  }),
+  sourceSafari({
+    slug: '4-day-lake-naivasha-masai-mara',
+    title: '4-Day Lake Naivasha & Masai Mara Safari',
+    days: '4 days',
+    place: 'Lake Naivasha & Masai Mara',
+    image: `${media}/2025/11/mara-morning-baloon-and-elephants-650x450.webp`,
+    imageAlt: 'A hot-air balloon above the Maasai Mara at sunrise',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A four-day Nairobi safari with wildlife drives, a Lake Naivasha boat safari and guided walking activities, followed by game viewing in the Masai Mara.',
+  }),
+  sourceSafari({
+    slug: '4-day-ol-pejeta-samburu',
+    title: '4-Day Ol Pejeta & Samburu Safari',
+    days: '4 days',
+    place: 'Ol Pejeta Conservancy & Samburu Game Reserve',
+    image: `${media}/2025/11/Chimp_Ol_Pejeta_Kenia.jpg`,
+    imageAlt: 'A chimpanzee at Ol Pejeta Conservancy',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A four-day Nairobi road safari from Ol Pejeta Conservancy to Samburu, with conservancy and reserve game drives before returning to Nairobi.',
+  }),
+  sourceSafari({
+    slug: '5-day-masai-mara-amboseli-safari',
+    title: '5-Day Masai Mara & Amboseli Safari',
+    days: '5 days',
+    place: 'Masai Mara & Amboseli',
+    image: `${media}/2025/11/mara-morning-baloon-and-elephants-650x450.webp`,
+    imageAlt: 'A hot-air balloon above the Maasai Mara at sunrise',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A five-day Nairobi road safari linking the Masai Mara and Amboseli, with time for game drives in both reserves and Mount Kilimanjaro views.',
+  }),
+  sourceSafari({
+    slug: '5-day-tsavo-east-west-amboseli-from-nairobi',
+    title: '5-Day Tsavo East, Tsavo West & Amboseli Safari from Nairobi',
+    days: '5 days',
+    place: 'Tsavo East, Tsavo West & Amboseli',
+    image: `${media}/2026/06/Tsavo-Elephant2-650x450.webp`,
+    imageAlt: 'An elephant on safari in Kenya',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A five-day private road circuit from Nairobi through the sister Tsavo parks and Amboseli, with game drives across all three parks.',
+  }),
+  sourceSafari({
+    slug: '5-day-amboseli-naivasha-masai-mara',
+    title: '5-Day Amboseli, Lake Naivasha & Masai Mara Safari',
+    days: '5 days',
+    place: 'Amboseli, Lake Naivasha & Masai Mara',
+    image: `${media}/2025/11/amboseli-national-2-650x450.webp`,
+    imageAlt: 'Wildlife in Amboseli National Park',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A five-day Nairobi safari combining Amboseli game drives, Lake Naivasha boat and walking activities, and wildlife viewing in the Masai Mara.',
+  }),
+  sourceSafari({
+    slug: '5-day-ol-pejeta-naivasha-masai-mara',
+    title: '5-Day Ol Pejeta, Lake Naivasha & Masai Mara Safari',
+    days: '5 days',
+    place: 'Ol Pejeta, Lake Naivasha & Masai Mara',
+    image: `${media}/2025/11/Chimp_Ol_Pejeta_Kenia.jpg`,
+    imageAlt: 'A chimpanzee at Ol Pejeta Conservancy',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A five-day Nairobi road safari visiting Ol Pejeta and the Masai Mara, with Lake Naivasha boat and walking activities along the route.',
+  }),
+  sourceSafari({
+    slug: '5-day-aberdare-nakuru-masai-mara',
+    title: '5-Day Aberdare, Lake Nakuru & Masai Mara Safari',
+    days: '5 days',
+    place: 'Aberdare, Lake Nakuru & Masai Mara',
+    image: `${media}/2024/02/Aberdare_Park_entrance-650x450.jpg`,
+    imageAlt: 'Entrance to Aberdare National Park',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A five-day Nairobi road safari through Aberdare National Park and Lake Nakuru before continuing to the Masai Mara for game drives.',
+  }),
+  sourceSafari({
+    slug: '5-day-coastal-tsavo-amboseli-safari',
+    title: '5-Day Safari from the Beach to Three National Parks',
+    days: '5 days',
+    place: 'Tsavo West, Amboseli & Tsavo East',
+    image: `${media}/2026/06/Tsavo-Elephant2-650x450.webp`,
+    imageAlt: 'An elephant on safari in Kenya',
+    category: 'Road safari',
+    startingPoint: 'Diani & South Coast',
+    summary:
+      'A five-day coastal road safari through Tsavo West, Amboseli and Tsavo East, ending back on the Malindi and Watamu coast.',
+  }),
+  sourceSafari({
+    slug: '6-day-nakuru-bogoria-naivasha-masai-mara',
+    title: '6-Day Lakes Nakuru, Bogoria & Naivasha Safari with Masai Mara',
+    days: '6 days',
+    place: 'Lake Nakuru, Lake Bogoria, Lake Naivasha & Masai Mara',
+    image: `${media}/2026/05/Big-Five-Safaris-3-650x450.webp`,
+    imageAlt: 'Wildlife on safari in Kenya',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A six-day Nairobi loop through Lake Nakuru, Lake Bogoria, Lake Naivasha and the Masai Mara, combining Rift Valley lake stops with game drives.',
+  }),
+  sourceSafari({
+    slug: '6-day-five-park-kenya-adventure',
+    title: '6-Day Adventure Safari: Explore Five Kenya Parks',
+    days: '6 days',
+    place: 'Tsavo West, Amboseli, Lake Naivasha, Hell’s Gate & Masai Mara',
+    image: `${media}/2026/06/Tsavo-Elephant2-650x450.webp`,
+    imageAlt: 'An elephant on safari in Kenya',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A six-day Nairobi road adventure through Tsavo West, Amboseli, Lake Naivasha, Hell’s Gate and the Masai Mara, with game drives and a Hell’s Gate visit.',
+  }),
+  sourceSafari({
+    slug: '6-day-best-of-kenya-amboseli-naivasha-mara',
+    title: '6-Day Best of Kenya Safari',
+    days: '6 days',
+    place: 'Amboseli, Lake Naivasha, Lake Nakuru & Masai Mara',
+    image: `${media}/2025/11/amboseli-national-2-650x450.webp`,
+    imageAlt: 'Wildlife in Amboseli National Park',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A six-day Nairobi safari linking Amboseli, Lake Naivasha, Lake Nakuru and the Masai Mara, with wildlife drives and boat or walking activities around Naivasha.',
+  }),
+  sourceSafari({
+    slug: '6-day-masai-mara-amboseli-flight-safari',
+    title: '6-Day Masai Mara & Amboseli Flight Safari from Nairobi',
+    days: '6 days',
+    place: 'Amboseli & Masai Mara',
+    image: `${media}/2025/11/Air-Safari-650x450.webp`,
+    imageAlt: 'A small aircraft ready for an air safari',
+    category: 'Air safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A six-day Nairobi fly-in safari linking Amboseli and the Masai Mara, with game drives in both parks and flights between them.',
+  }),
+  sourceSafari({
+    slug: '6-day-malindi-watamu-tsavo-amboseli-nakuru-mara',
+    title: '6-Day Beach-to-Beach Safari: Malindi/Watamu & Four Parks',
+    days: '6 days',
+    place: 'Malindi, Watamu, Tsavo East, Amboseli, Lake Nakuru & Masai Mara',
+    image: `${media}/2025/11/elephant-heard-grazing-edition-650x450.webp`,
+    imageAlt: 'An elephant herd grazing in Tsavo East',
+    category: 'Air safari',
+    startingPoint: 'Malindi & Watamu',
+    summary:
+      'A six-day safari from the Malindi and Watamu coast through Tsavo East, Amboseli, Lake Nakuru and the Masai Mara, with road travel between parks and a Nairobi-to-Mombasa flight back to the coast.',
+  }),
+  sourceSafari({
+    slug: '6-day-diani-drive-fly-four-parks',
+    title: '6-Day Beach-to-Beach Drive/Fly Safari',
+    days: '6 days',
+    place: 'Diani, Tsavo East, Amboseli, Lake Nakuru & Masai Mara',
+    image: `${media}/2025/11/Air-Safari-650x450.webp`,
+    imageAlt: 'A small aircraft ready for an air safari',
+    category: 'Air safari',
+    startingPoint: 'Diani & South Coast',
+    summary:
+      'A six-day Diani drive-and-fly safari through Tsavo East, Amboseli, Lake Nakuru and the Masai Mara, returning to the coast by air from Nairobi.',
+  }),
+  sourceSafari({
+    slug: '7-day-amboseli-naivasha-nakuru-masai-mara',
+    title: '7-Day Amboseli, Naivasha, Nakuru & Masai Mara Safari',
+    days: '7 days',
+    place: 'Amboseli, Lake Naivasha, Lake Nakuru & Masai Mara',
+    image: `${media}/2025/11/amboseli-national-2-650x450.webp`,
+    imageAlt: 'Wildlife in Amboseli National Park',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A seven-day Nairobi road safari through Amboseli, Lake Naivasha, Lake Nakuru and the Masai Mara, with time for game drives and lake activities.',
+  }),
+  sourceSafari({
+    slug: '7-day-samburu-aberdare-lakes-mara-safari',
+    title: '7-Day Samburu, Aberdares, Lakes & Masai Mara Safari',
+    days: '7 days',
+    place: 'Samburu, Aberdare, Lake Nakuru, Lake Naivasha & Masai Mara',
+    image: `${media}/2024/02/Aberdare_Park_entrance-650x450.jpg`,
+    imageAlt: 'Entrance to Aberdare National Park',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A seven-day Nairobi circuit from Samburu through Aberdare, Lake Nakuru and Lake Naivasha to the Masai Mara, with game drives and a Naivasha boat safari.',
+  }),
+  sourceSafari({
+    slug: '7-day-diani-fly-drive-six-parks',
+    title: '7-Day Fly/Drive Safari from Diani Beach to Six Parks',
+    days: '7 days',
+    place: 'Diani, Tsavo East, Amboseli, Lake Naivasha, Hell’s Gate, Lake Nakuru & Masai Mara',
+    image: `${media}/2025/11/Air-Safari-650x450.webp`,
+    imageAlt: 'A small aircraft ready for an air safari',
+    category: 'Air safari',
+    startingPoint: 'Diani & South Coast',
+    summary:
+      'A seven-day fly-and-drive journey from Diani through Tsavo East, Amboseli, Lake Naivasha, Hell’s Gate, Lake Nakuru and the Masai Mara, returning to the coast by air.',
+  }),
+  sourceSafari({
+    slug: '8-day-five-park-kenya-safari',
+    title: '8-Day Kenya Safari Tour: Explore Five National Parks',
+    days: '8 days',
+    place: 'Amboseli, Lake Naivasha, Lake Nakuru & Masai Mara',
+    image: `${media}/2025/11/amboseli-national-park-650x450.webp`,
+    imageAlt: 'The open plains of Amboseli National Park',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'An eight-day Nairobi road safari through Amboseli, Lake Naivasha, Lake Nakuru and the Masai Mara, with extended game viewing in the Mara.',
+  }),
+  sourceSafari({
+    slug: '8-day-explorer-samburu-nakuru-naivasha-mara',
+    title: '8-Day Explorer Safari: Samburu, Lakes & Masai Mara',
+    days: '8 days',
+    place: 'Samburu, Lake Nakuru, Lake Naivasha & Masai Mara',
+    image: `${media}/2025/11/Chimp_Ol_Pejeta_Kenia.jpg`,
+    imageAlt: 'A chimpanzee at Ol Pejeta Conservancy',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'An eight-day Nairobi road safari through Samburu, Lake Nakuru and Lake Naivasha to the Masai Mara, with full days for wildlife viewing.',
+  }),
+  sourceSafari({
+    slug: '9-day-samburu-ol-pejeta-aberdare-lakes-mara',
+    title: '9-Day Samburu, Ol Pejeta, Aberdare & Rift Valley Safari',
+    days: '9 days',
+    place: 'Samburu, Ol Pejeta, Aberdare, Lake Nakuru, Lake Bogoria, Lake Naivasha & Masai Mara',
+    image: `${media}/2025/11/Chimp_Ol_Pejeta_Kenia.jpg`,
+    imageAlt: 'A chimpanzee at Ol Pejeta Conservancy',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A nine-day Nairobi circuit through Samburu, Ol Pejeta, Aberdare, Lake Nakuru, Lake Bogoria and Lake Naivasha before reaching the Masai Mara.',
+  }),
+  sourceSafari({
+    slug: '9-day-eight-park-classic-kenya-safari',
+    title: '9-Day, 8-Park Classic Kenya Safari',
+    days: '9 days',
+    place: 'Tsavo East, Tsavo West, Amboseli, Lake Naivasha, Hell’s Gate, Lake Nakuru & Masai Mara',
+    image: `${media}/2026/06/Tsavo-Elephant2-650x450.webp`,
+    imageAlt: 'An elephant on safari in Kenya',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A nine-day Nairobi road safari through Tsavo East, Tsavo West, Amboseli, the Rift Valley lakes and the Masai Mara, including Hell’s Gate and a Crescent Island walk.',
+  }),
+  sourceSafari({
+    slug: '10-day-best-of-kenya-safari',
+    title: 'The Best of Kenya Safari',
+    days: '10 days',
+    place: 'Ol Pejeta, Samburu, Lake Bogoria, Lake Naivasha & Masai Mara',
+    image: `${media}/2025/11/Chimp_Ol_Pejeta_Kenia.jpg`,
+    imageAlt: 'A chimpanzee at Ol Pejeta Conservancy',
+    category: 'Road safari',
+    startingPoint: 'Nairobi',
+    summary:
+      'A ten-day Nairobi-return safari from Ol Pejeta to Samburu and the Rift Valley lakes, ending with several days of game viewing in the Masai Mara.',
+  }),
 ]
 
 function slugFromUrl(url: string) {
@@ -1685,7 +3349,7 @@ function slugFromUrl(url: string) {
 
 export const staticSafaris: SafariSeed[] = safariSeeds.map((safari) => ({
   ...safari,
-  slug: slugFromUrl(safari.url),
+  slug: safari.slug ?? slugFromUrl(safari.url),
 }))
 
 export const staticDestinations: DestinationCard[] = [
